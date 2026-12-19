@@ -4,7 +4,7 @@
 
 # ClipSprite
 
-**轻量、纯本地运行的 Windows 剪贴板历史工具，为复制操作提供光晕与精灵动画反馈**
+**轻量、纯本地运行的 Windows 剪贴板历史工具，为复制操作提供光晕与动画反馈**
 
 <p>
   <img alt="Platform" src="https://img.shields.io/badge/Platform-Windows%2010%2F11%20x64-4FA9EB?style=flat-square" />
