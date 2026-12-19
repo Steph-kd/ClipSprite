@@ -4,7 +4,7 @@
 
 # ClipSprite
 
-**A lightweight, offline Windows clipboard history tool with halo and sprite feedback animations**
+**A lightweight, local-only Windows tool for visual copy feedback: instantly visualize every copy with halos and animations, alongside local clipboard management**
 
 <p>
   <img alt="Platform" src="https://img.shields.io/badge/Platform-Windows%2010%2F11%20x64-4FA9EB?style=flat-square" />
