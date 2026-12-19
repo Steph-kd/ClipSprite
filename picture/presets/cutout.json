@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "name": "cutout",
+  "description": "白底彩色插画的通用抠图预设；比 sticker 更宽松，适合粉彩和低饱和色块。",
+  "background": {
+    "mode": "object",
+    "colored_chroma": 20,
+    "dark_max": 175,
+    "cream_chroma": 8,
+    "cream_min": 185,
+    "close_kernel": 3,
+    "min_component_px": 6,
+    "fill_holes": true
+  },
+  "trace": {
+    "preset": "photo",
+    "hierarchical": "stacked",
+    "mode": "spline",
+    "filter_speckle": 2,
+    "color_precision": 7,
+    "gradient_step": 10,
+    "simplify": 1.2,
+    "max_colors": 48,
+    "optimize": 2,
+    "path_precision": 2
+  },
+  "render": {
+    "preview_max_px": 1600,
+    "checker_size": 24
+  }
+}

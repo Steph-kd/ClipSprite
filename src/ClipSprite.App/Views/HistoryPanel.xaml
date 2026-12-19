@@ -1,0 +1,576 @@
+<UserControl x:Class="ClipSprite.App.Views.HistoryPanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Name="PanelRoot"
+             FontFamily="{DynamicResource CsFontUi}"
+             FontSize="{StaticResource CsFontBody}"
+             Foreground="{DynamicResource CsTextPrimary}"
+             UseLayoutRounding="True">
+
+  <!-- One panel, two hosts (task M2-4H H-8). The popup plugs its title, pin
+       and close button into the header slots; the settings page leaves them
+       empty, so the search box takes the whole row there. Everything else -
+       the query, the sort, the cap, the rows, the detail pane - is this one
+       file, so the two surfaces cannot drift apart. -->
+  <UserControl.Resources>
+    <BooleanToVisibilityConverter x:Key="VisibleWhenTrue" />
+
+    <Style x:Key="FocuslessListBoxItem" TargetType="ListBoxItem">
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="Margin" Value="0" />
+      <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+      <Setter Property="Focusable" Value="False" />
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ListBoxItem">
+            <ContentPresenter />
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+  </UserControl.Resources>
+
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="48" />
+      <RowDefinition x:Name="ListRow" Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+
+    <!-- Search row: host slot on the left, the query in the middle, the
+         window actions (when there are any) and the clear button on the
+         right. Its empty space is the popup's drag surface. -->
+    <Border Grid.Row="0"
+            Padding="14,10,12,8"
+            Background="Transparent"
+            BorderBrush="{DynamicResource CsHairlineSoft}"
+            BorderThickness="0,0,0,1"
+            MouseLeftButtonDown="OnSearchRowMouseDown">
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+
+        <ContentPresenter Grid.Column="0"
+                          VerticalAlignment="Center"
+                          Content="{Binding HeaderLeft, ElementName=PanelRoot}" />
+
+        <Border Grid.Column="1"
+                Margin="10,0,8,0"
+                Padding="10,4"
+                Background="{DynamicResource CsGlassInput}"
+                BorderBrush="{DynamicResource CsGlassCardBorder}"
+                BorderThickness="1"
+                CornerRadius="{DynamicResource CsRadiusControl}"
+                MouseLeftButtonDown="OnSearchRowMouseDown">
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <Path Grid.Column="0"
+                  Width="13"
+                  Height="13"
+                  Margin="0,0,7,0"
+                  VerticalAlignment="Center"
+                  Stretch="Uniform"
+                  IsHitTestVisible="False"
+                  Data="M11,4 A7,7 0 1 0 11,18 A7,7 0 1 0 11,4 Z M16.2,16.2 L20.5,20.5"
+                  Stroke="{DynamicResource CsTextSecondary}"
+                  StrokeThickness="2"
+                  StrokeStartLineCap="Round"
+                  StrokeEndLineCap="Round" />
+
+            <Grid Grid.Column="1">
+              <TextBox x:Name="SearchBox"
+                       VerticalContentAlignment="Center"
+                       BorderThickness="0"
+                       Background="Transparent"
+                       FontFamily="{DynamicResource CsFontUi}"
+                       FontSize="13"
+                       Foreground="{DynamicResource CsTextPrimary}"
+                       Text="{Binding SearchText, Mode=OneWay}"
+                       TextChanged="OnSearchTextChanged"
+                       PreviewKeyDown="OnPanelKeyDown" />
+
+              <TextBlock x:Name="SearchPlaceholder"
+                         Margin="2,0,0,0"
+                         VerticalAlignment="Center"
+                         IsHitTestVisible="False"
+                         FontSize="13"
+                         Foreground="{DynamicResource CsTextSecondary}"
+                         Opacity="0.72"
+                         Text="搜索历史…" />
+            </Grid>
+
+            <Border Grid.Column="2"
+                    Margin="6,0,0,0"
+                    Padding="5,1"
+                    VerticalAlignment="Center"
+                    Background="{DynamicResource CsFill}"
+                    BorderBrush="{DynamicResource CsHairlineSoft}"
+                    BorderThickness="1"
+                    CornerRadius="5"
+                    IsHitTestVisible="False">
+              <TextBlock FontSize="10"
+                         FontWeight="Medium"
+                         Foreground="{DynamicResource CsTextSecondary}"
+                         Text="Esc" />
+            </Border>
+          </Grid>
+        </Border>
+
+        <StackPanel Grid.Column="2"
+                    VerticalAlignment="Center"
+                    Orientation="Horizontal">
+          <Border x:Name="PausedCapsule"
+                  Margin="0,0,4,0"
+                  Padding="8,3"
+                  Background="{DynamicResource CsAccentSoft}"
+                  CornerRadius="9"
+                  Cursor="Hand"
+                  MouseLeftButtonUp="OnPausedClick"
+                  ToolTip="点击继续记录"
+                  Visibility="{Binding IsPaused, Converter={StaticResource VisibleWhenTrue}}">
+            <TextBlock FontSize="{StaticResource CsFontCaption}"
+                       Foreground="{DynamicResource CsTextPrimary}"
+                       Text="已暂停" />
+          </Border>
+
+          <ContentPresenter VerticalAlignment="Center"
+                            Content="{Binding HeaderMiddle, ElementName=PanelRoot}" />
+
+          <Button x:Name="ClearButton"
+                  MinWidth="40"
+                  Height="28"
+                  Margin="0,0,4,0"
+                  Padding="8,0"
+                  FontSize="{StaticResource CsFontLabel}"
+                  Foreground="{DynamicResource CsTextSecondary}"
+                  Style="{StaticResource CsButtonGhost}"
+                  Click="OnClearClick"
+                  ToolTip="清空历史（需二次确认）"
+                  Content="{Binding ClearLabel}" />
+
+          <ContentPresenter VerticalAlignment="Center"
+                            Content="{Binding HeaderEnd, ElementName=PanelRoot}" />
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <Grid x:Name="ListHost" Grid.Row="1" ClipToBounds="True">
+      <ListBox x:Name="ItemList"
+               Background="Transparent"
+               BorderThickness="0"
+               Padding="0,0,6,0"
+               HorizontalContentAlignment="Stretch"
+               ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+               ScrollViewer.VerticalScrollBarVisibility="Auto"
+               ItemContainerStyle="{StaticResource FocuslessListBoxItem}"
+               ItemsSource="{Binding Items}"
+               SelectedIndex="{Binding SelectedIndex, Mode=TwoWay}"
+               PreviewKeyDown="OnPanelKeyDown"
+               MouseLeave="OnListMouseLeave"
+               Visibility="{Binding IsListVisible, Converter={StaticResource VisibleWhenTrue}}">
+        <ListBox.ItemTemplate>
+          <DataTemplate>
+            <Border x:Name="RowRoot"
+                    Height="{Binding RowHeight}"
+                    Padding="8,1,6,1"
+                    Background="Transparent"
+                    ClipToBounds="True"
+                    MouseEnter="OnRowMouseEnter"
+                    MouseLeftButtonUp="OnRowClick">
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="8" />
+                  <ColumnDefinition Width="40" />
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="40" />
+                </Grid.ColumnDefinitions>
+
+                <Border x:Name="HoverWash"
+                        Grid.ColumnSpan="4"
+                        CornerRadius="10"
+                        BorderBrush="Transparent"
+                        BorderThickness="1"
+                        Background="Transparent" />
+
+                <Border Grid.Column="1"
+                        Width="38"
+                        Height="38"
+                        VerticalAlignment="Center"
+                        Background="{DynamicResource CsGlassControl}"
+                        BorderBrush="{DynamicResource CsGlassCardBorder}"
+                        BorderThickness="1"
+                        CornerRadius="10">
+                  <Grid>
+                    <TextBlock x:Name="GlyphMark"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"
+                               FontSize="{StaticResource CsFontLabel}"
+                               FontWeight="SemiBold"
+                               Foreground="{DynamicResource CsAccent}"
+                               Text="{Binding Glyph}" />
+                    <Image x:Name="ThumbMark"
+                           Width="36"
+                           Height="36"
+                           Stretch="Uniform"
+                           Visibility="Collapsed"
+                           Source="{Binding Thumbnail}" />
+                  </Grid>
+                </Border>
+
+                <Grid Grid.Column="2" Margin="8,0,92,0">
+                  <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                  </Grid.RowDefinitions>
+
+                  <TextBlock Grid.Row="0"
+                             VerticalAlignment="Center"
+                             MaxHeight="{Binding PreviewMaxHeight}"
+                             TextWrapping="{Binding PreviewWrap}"
+                             TextTrimming="CharacterEllipsis"
+                             LineHeight="18"
+                             LineStackingStrategy="BlockLineHeight"
+                             Foreground="{DynamicResource CsTextPrimary}"
+                             Text="{Binding Preview}" />
+
+                  <TextBlock Grid.Row="1"
+                             Margin="0,0,0,3"
+                             FontSize="{StaticResource CsFontCaption}"
+                             Foreground="{DynamicResource CsTextSecondary}"
+                             Text="{Binding Time}" />
+                </Grid>
+
+                <StackPanel Grid.Column="2"
+                            Grid.ColumnSpan="2"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center"
+                            Margin="0,0,8,0"
+                            Orientation="Horizontal"
+                            Panel.ZIndex="20">
+                  <Button x:Name="DeleteButton"
+                          Width="28"
+                          Height="28"
+                          Margin="0,0,2,0"
+                          VerticalAlignment="Center"
+                          Opacity="0"
+                          Visibility="Collapsed"
+                          Style="{StaticResource IconButtonStyle}"
+                          ToolTip="删除"
+                          Click="OnDeleteClick">
+                    <Viewbox Width="14" Height="14" Stretch="Uniform">
+                      <Canvas Width="16" Height="16">
+                        <Path x:Name="DeleteGlyph"
+                              Data="M2.6,4.2 L13.4,4.2 M6.1,4.2 L6.1,2.9 C6.1,2.4 6.5,2.1 7.0,2.1 L9.0,2.1 C9.5,2.1 9.9,2.4 9.9,2.9 L9.9,4.2 M4.1,4.2 L4.7,12.7 C4.75,13.35 5.25,13.8 5.9,13.8 L10.1,13.8 C10.75,13.8 11.25,13.35 11.3,12.7 L11.9,4.2 M6.6,7.1 L6.6,11.1 M9.4,7.1 L9.4,11.1"
+                              Fill="Transparent"
+                              Stroke="{DynamicResource CsTextSecondary}"
+                              StrokeThickness="1.45"
+                              StrokeStartLineCap="Round"
+                              StrokeEndLineCap="Round"
+                              StrokeLineJoin="Round" />
+                      </Canvas>
+                    </Viewbox>
+                  </Button>
+
+                  <Button x:Name="PinPreviewButton"
+                          Width="28"
+                          Height="28"
+                          Margin="0,0,2,0"
+                          VerticalAlignment="Center"
+                          Opacity="0"
+                          Visibility="Collapsed"
+                          Style="{StaticResource IconButtonStyle}"
+                          ToolTip="固定到下方预览"
+                          Click="OnPinPreviewClick">
+                    <Viewbox Width="14" Height="14" Stretch="Uniform">
+                      <Canvas Width="16" Height="16">
+                        <Path x:Name="PinPreviewGlyph"
+                              Data="M5.4,2.3 L10.6,2.3 M6.0,2.3 L5.4,7.4 L3.3,9.6 L3.3,10.2 L12.7,10.2 L12.7,9.6 L10.6,7.4 L10.0,2.3 M8.0,10.2 L8.0,13.8"
+                              Fill="Transparent"
+                              Stroke="{DynamicResource CsTextSecondary}"
+                              StrokeThickness="1.45"
+                              StrokeStartLineCap="Round"
+                              StrokeEndLineCap="Round"
+                              StrokeLineJoin="Round" />
+                      </Canvas>
+                    </Viewbox>
+                  </Button>
+
+                  <Button x:Name="CopyButton"
+                          Width="28"
+                          Height="28"
+                          VerticalAlignment="Center"
+                          Style="{StaticResource IconButtonStyle}"
+                          ToolTip="复制"
+                          Click="OnCopyClick">
+                    <Viewbox Width="14" Height="14" Stretch="Uniform">
+                      <Canvas Width="16" Height="16">
+                        <Path x:Name="CopyIconGlyph"
+                              Data="M6.0,5.6 L12.0,5.6 C12.9,5.6 13.6,6.3 13.6,7.2 L13.6,12.2 C13.6,13.1 12.9,13.8 12.0,13.8 L7.0,13.8 C6.1,13.8 5.4,13.1 5.4,12.2 L5.4,7.2 C5.4,6.3 6.1,5.6 7.0,5.6 Z M3.8,10.4 L3.6,10.4 C2.8,10.4 2.2,9.8 2.2,9.0 L2.2,3.8 C2.2,2.9 2.9,2.2 3.8,2.2 L9.0,2.2 C9.8,2.2 10.4,2.8 10.4,3.6 L10.4,3.8"
+                              Fill="Transparent"
+                              Stroke="{DynamicResource CsTextSecondary}"
+                              StrokeThickness="1.45"
+                              StrokeStartLineCap="Round"
+                              StrokeEndLineCap="Round"
+                              StrokeLineJoin="Round" />
+                        <Path x:Name="CopyCheckGlyph"
+                              Visibility="Collapsed"
+                              Data="M3.0,8.6 L6.4,12.0 L13.0,4.6"
+                              Fill="Transparent"
+                              Stroke="{DynamicResource CsAccent}"
+                              StrokeThickness="1.75"
+                              StrokeStartLineCap="Round"
+                              StrokeEndLineCap="Round"
+                              StrokeLineJoin="Round" />
+                      </Canvas>
+                    </Viewbox>
+                  </Button>
+                </StackPanel>
+              </Grid>
+            </Border>
+
+            <DataTemplate.Triggers>
+              <DataTrigger Binding="{Binding HasThumbnail}" Value="True">
+                <Setter TargetName="ThumbMark" Property="Visibility" Value="Visible" />
+                <Setter TargetName="GlyphMark" Property="Visibility" Value="Collapsed" />
+              </DataTrigger>
+
+              <DataTrigger Binding="{Binding JustCopied}" Value="True">
+                <Setter TargetName="CopyIconGlyph" Property="Visibility" Value="Collapsed" />
+                <Setter TargetName="CopyCheckGlyph" Property="Visibility" Value="Visible" />
+              </DataTrigger>
+
+              <Trigger SourceName="DeleteButton" Property="IsMouseOver" Value="True">
+                <Setter TargetName="DeleteGlyph" Property="Stroke" Value="{StaticResource CsDanger}" />
+              </Trigger>
+
+              <Trigger SourceName="CopyButton" Property="IsMouseOver" Value="True">
+                <Setter TargetName="CopyIconGlyph" Property="Stroke" Value="{DynamicResource CsTextPrimary}" />
+              </Trigger>
+
+              <Trigger SourceName="PinPreviewButton" Property="IsMouseOver" Value="True">
+                <Setter TargetName="PinPreviewGlyph" Property="Stroke" Value="{DynamicResource CsTextPrimary}" />
+              </Trigger>
+
+              <Trigger SourceName="RowRoot" Property="IsMouseOver" Value="True">
+                <Setter TargetName="HoverWash" Property="Background" Value="{DynamicResource CsFill}" />
+                <Setter TargetName="DeleteButton" Property="Visibility" Value="Visible" />
+                <Setter TargetName="PinPreviewButton" Property="Visibility" Value="Visible" />
+                <Trigger.EnterActions>
+                  <BeginStoryboard>
+                    <Storyboard>
+                      <DoubleAnimation Storyboard.TargetName="DeleteButton"
+                                       Storyboard.TargetProperty="Opacity"
+                                       From="0"
+                                       To="1"
+                                       Duration="0:0:0.12" />
+                      <DoubleAnimation Storyboard.TargetName="PinPreviewButton"
+                                       Storyboard.TargetProperty="Opacity"
+                                       From="0"
+                                       To="1"
+                                       Duration="0:0:0.12" />
+                    </Storyboard>
+                  </BeginStoryboard>
+                </Trigger.EnterActions>
+              </Trigger>
+
+              <DataTrigger Binding="{Binding IsPinnedPreview}" Value="True">
+                <Setter TargetName="PinPreviewButton" Property="Visibility" Value="Visible" />
+                <Setter TargetName="PinPreviewButton" Property="Opacity" Value="1" />
+                <Setter TargetName="PinPreviewButton" Property="ToolTip" Value="取消固定预览" />
+                <Setter TargetName="PinPreviewGlyph" Property="Fill" Value="{DynamicResource CsAccent}" />
+                <Setter TargetName="PinPreviewGlyph" Property="Stroke" Value="{DynamicResource CsAccent}" />
+              </DataTrigger>
+
+              <DataTrigger Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}}"
+                           Value="True">
+                <Setter TargetName="HoverWash" Property="Background" Value="{DynamicResource CsGlassCard}" />
+                <Setter TargetName="HoverWash" Property="BorderBrush" Value="{DynamicResource CsGlassCardBorder}" />
+              </DataTrigger>
+            </DataTemplate.Triggers>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+
+      <!-- Empty history: one icon and one line, centred in the list area. -->
+      <StackPanel HorizontalAlignment="Center"
+                  VerticalAlignment="Center"
+                  Visibility="{Binding IsNoHistoryEmpty, Converter={StaticResource VisibleWhenTrue}}">
+        <TextBlock HorizontalAlignment="Center"
+                   FontFamily="Segoe MDL2 Assets"
+                   FontSize="32"
+                   Foreground="{DynamicResource CsTextTertiary}"
+                   Text="&#xE81C;" />
+        <TextBlock Margin="0,10,0,0"
+                   HorizontalAlignment="Center"
+                   FontSize="13"
+                   Foreground="{DynamicResource CsTextSecondary}"
+                   Text="还没有复制记录" />
+      </StackPanel>
+
+      <!-- No search hits: different words, because "empty" means something
+           else when the user typed a query. -->
+      <StackPanel HorizontalAlignment="Center"
+                  VerticalAlignment="Center"
+                  Visibility="{Binding IsSearchEmpty, Converter={StaticResource VisibleWhenTrue}}">
+        <TextBlock HorizontalAlignment="Center"
+                   FontSize="14"
+                   Foreground="{DynamicResource CsTextPrimary}"
+                   Text="没有匹配的记录" />
+        <TextBlock Margin="0,6,0,0"
+                   HorizontalAlignment="Center"
+                   FontSize="{StaticResource CsFontLabel}"
+                   Foreground="{DynamicResource CsTextSecondary}"
+                   Text="换个关键词试试" />
+      </StackPanel>
+    </Grid>
+
+    <!-- Fixed 160 px detail pane in the popup; the same pane fills the rest of
+         the settings page when no height is imposed. -->
+    <Border x:Name="DetailBorder"
+            Grid.Row="2"
+            Height="148"
+            Margin="10,4,10,10"
+            Padding="14,10,14,10"
+            Background="{DynamicResource CsGlassCard}"
+            BorderBrush="{DynamicResource CsHairline}"
+            BorderThickness="1"
+            CornerRadius="{DynamicResource CsRadiusCard}">
+      <Grid>
+        <TextBlock x:Name="DetailEmpty"
+                   VerticalAlignment="Center"
+                   HorizontalAlignment="Center"
+                   FontSize="{StaticResource CsFontLabel}"
+                   Foreground="{DynamicResource CsTextTertiary}"
+                   Text="选中一条查看完整内容" />
+
+        <DockPanel x:Name="DetailTextPanel" Visibility="Collapsed">
+          <TextBlock x:Name="DetailTruncated"
+                     DockPanel.Dock="Bottom"
+                     Margin="0,4,0,0"
+                     FontSize="{StaticResource CsFontCaption}"
+                     Foreground="{DynamicResource CsTextSecondary}"
+                     Text="…（已截断，复制可得到全文）"
+                     Visibility="Collapsed" />
+          <ScrollViewer VerticalScrollBarVisibility="Auto"
+                        HorizontalScrollBarVisibility="Disabled">
+            <TextBox x:Name="DetailText"
+                     IsReadOnly="True"
+                     BorderThickness="0"
+                     Background="Transparent"
+                     Foreground="{DynamicResource CsTextPrimary}"
+                     FontFamily="{DynamicResource CsFontUi}"
+                     TextWrapping="Wrap"
+                     Text="{Binding Detail.Text, Mode=OneWay}" />
+          </ScrollViewer>
+        </DockPanel>
+
+        <Grid x:Name="DetailLinkPanel" Visibility="Collapsed">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+          </Grid.ColumnDefinitions>
+          <TextBox x:Name="DetailLinkText"
+                   VerticalAlignment="Top"
+                   IsReadOnly="True"
+                   BorderThickness="0"
+                   Background="Transparent"
+                   Foreground="{DynamicResource CsTextPrimary}"
+                   FontFamily="{DynamicResource CsFontUi}"
+                   TextWrapping="Wrap"
+                   Text="{Binding Detail.Url, Mode=OneWay}" />
+          <Button Grid.Column="1"
+                  Margin="8,0,0,0"
+                  VerticalAlignment="Top"
+                  Height="28"
+                  Padding="10,0"
+                  Style="{StaticResource CsButtonGhost}"
+                  Click="OnOpenLinkClick"
+                  Content="打开" />
+        </Grid>
+
+        <!-- Thumbnail on the left, its size/format/weight on the right,
+             centred against the thumbnail rather than against the pane top. -->
+        <Grid x:Name="DetailImagePanel" Visibility="Collapsed">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="268" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <!-- Owner (2026-11-21): the image fills about three quarters of the
+               pane's height instead of letterboxing in a 144×144 square. -->
+          <Border x:Name="DetailImageFrame"
+                  Width="260"
+                  Height="126"
+                  VerticalAlignment="Center"
+                  Background="{DynamicResource CsFill}"
+                  CornerRadius="{DynamicResource CsRadiusMini}">
+            <Image x:Name="DetailImage"
+                   Width="256"
+                   Height="122"
+                   Stretch="Uniform"
+                   RenderOptions.BitmapScalingMode="HighQuality" />
+          </Border>
+          <StackPanel Grid.Column="1"
+                      Margin="12,0,0,0"
+                      VerticalAlignment="Center">
+            <TextBlock x:Name="DetailImageMissingText"
+                       FontSize="{StaticResource CsFontLabel}"
+                       Foreground="{DynamicResource CsTextSecondary}"
+                       Text="文件已丢失"
+                       Visibility="Collapsed" />
+            <TextBlock x:Name="DetailImageMeta"
+                       Margin="0,4,0,0"
+                       FontSize="{StaticResource CsFontCaption}"
+                       Foreground="{DynamicResource CsTextSecondary}"
+                       Text="{Binding Detail.ImageMeta, Mode=OneWay}" />
+          </StackPanel>
+        </Grid>
+
+        <Grid x:Name="DetailFilesPanel" Visibility="Collapsed">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+          </Grid.RowDefinitions>
+          <ScrollViewer VerticalScrollBarVisibility="Auto"
+                        HorizontalScrollBarVisibility="Disabled">
+            <ItemsControl ItemsSource="{Binding Detail.Files, Mode=OneWay}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <TextBlock Margin="0,1"
+                             Cursor="Hand"
+                             TextTrimming="CharacterEllipsis"
+                             FontSize="{StaticResource CsFontCaption}"
+                             Foreground="{DynamicResource CsTextPrimary}"
+                             ToolTip="{Binding}"
+                             Text="{Binding}"
+                             MouseLeftButtonUp="OnFileClick" />
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </ScrollViewer>
+          <TextBlock x:Name="DetailHiddenFiles"
+                     Grid.Row="1"
+                     Margin="0,4,0,0"
+                     FontSize="{StaticResource CsFontCaption}"
+                     Foreground="{DynamicResource CsTextSecondary}"
+                     Visibility="Collapsed" />
+        </Grid>
+
+        <TextBlock x:Name="DetailUnknown"
+                   VerticalAlignment="Center"
+                   HorizontalAlignment="Center"
+                   FontSize="{StaticResource CsFontLabel}"
+                   Foreground="{DynamicResource CsTextSecondary}"
+                   Text="{Binding Detail.Text, Mode=OneWay}"
+                   Visibility="Collapsed" />
+      </Grid>
+    </Border>
+  </Grid>
+</UserControl>

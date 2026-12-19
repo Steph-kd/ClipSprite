@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "name": "sticker",
+  "description": "彩色贴纸/表情包：移除贴纸外白边与浅灰投影，保留主体内部的白色毛发和高光。",
+  "background": {
+    "mode": "object",
+    "colored_chroma": 26,
+    "dark_max": 170,
+    "cream_chroma": 10,
+    "cream_min": 200,
+    "close_kernel": 3,
+    "min_component_px": 6,
+    "min_pale_component_px": 120,
+    "pale_chroma_max": 20,
+    "pale_min_light": 190,
+    "fill_holes": true,
+    "edge_erode_px": 1
+  },
+  "trace": {
+    "preset": "photo",
+    "hierarchical": "stacked",
+    "mode": "spline",
+    "filter_speckle": 2,
+    "color_precision": 7,
+    "gradient_step": 8,
+    "simplify": 1.2,
+    "max_colors": 64,
+    "optimize": 2,
+    "path_precision": 2
+  },
+  "render": {
+    "preview_max_px": 1600,
+    "checker_size": 24
+  }
+}

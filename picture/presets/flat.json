@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "name": "flat",
+  "description": "扁平图标/Logo/简单卡通：减少颜色层与节点，追求小文件而不是照片级还原。",
+  "background": {
+    "mode": "object",
+    "colored_chroma": 24,
+    "dark_max": 175,
+    "cream_chroma": 9,
+    "cream_min": 190,
+    "close_kernel": 3,
+    "min_component_px": 10,
+    "fill_holes": true
+  },
+  "trace": {
+    "preset": "poster",
+    "hierarchical": "stacked",
+    "mode": "spline",
+    "filter_speckle": 4,
+    "color_precision": 6,
+    "gradient_step": 0,
+    "simplify": 2.0,
+    "max_colors": 24,
+    "optimize": 2,
+    "path_precision": 2
+  },
+  "render": {
+    "preview_max_px": 1600,
+    "checker_size": 24
+  }
+}

@@ -1,0 +1,47 @@
+# =============================================================================
+# ClipSprite
+# =============================================================================
+
+# Local .NET SDK (read-only, not committed)
+.dotnet/
+
+# CLI / NuGet / TEMP caches (fully rebuildable)
+.cache/
+.dotnet-home/
+.nuget/
+
+# Fixed-version tools
+.tools/
+
+# Build, test, publish, audit outputs
+artifacts/
+
+# Development runtime data
+data/
+
+# Release packages
+dist/
+
+# IDE
+.vs/
+.idea/
+*.user
+*.suo
+
+# Build output fallbacks (should not exist with UseArtifactsOutput, but guard anyway)
+bin/
+obj/
+
+# Test results and logs
+*.trx
+*.log
+TestResults/
+
+# Temporary files
+*.tmp
+*.temp
+~$*
+Thumbs.db
+
+# Host tool configs (not part of the product)
+.claude/

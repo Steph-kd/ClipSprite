@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <OutputType>Library</OutputType>
+    <!--
+      The LibraryImport source generator emits unsafe code for these signatures
+      (it takes pointers to blittable arguments instead of marshalling them), so
+      the project has to allow unsafe compilation. No hand-written code in this
+      project uses unsafe blocks.
+    -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!--
+      Task 0.2B-1: the managed UI Automation wrapper (System.Windows.Automation,
+      UIAutomationClient) ships in the Windows Desktop framework reference, so
+      the UIA selection probe needs UseWPF here. No WPF window, control or XAML
+      is added by this - the project stays a plain library.
+    -->
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ClipSprite.Core\ClipSprite.Core.csproj" />
+    <!--
+      Task M2-1 §5.4: ClipboardImageCodec decodes DIB/PNG and re-encodes PNG,
+      which needs SkiaSharp. Sprites already owns the one pinned SkiaSharp
+      reference (Directory.Packages.props), so this project borrows it through
+      a project reference rather than adding a second package reference - the
+      task book forbids introducing new packages, and a second PackageReference
+      would also risk a second native asset copy in the single-file publish.
+      No XAML or window from Sprites is used here.
+    -->
+    <ProjectReference Include="..\ClipSprite.Sprites\ClipSprite.Sprites.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="ClipSprite.Platform.Tests" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,39 @@
+# ClipSprite editor configuration
+# https://editorconfig.org
+
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+# C#: 4 spaces
+[*.cs]
+indent_style = space
+indent_size = 4
+
+# XML (csproj, props, xaml, config): 2 spaces
+[*.{csproj,props,targets,xaml,xml,config}]
+indent_style = space
+indent_size = 2
+
+# JSON: 2 spaces
+[*.{json,jsonc}]
+indent_style = space
+indent_size = 2
+
+# Markdown: trailing whitespace is significant (line breaks)
+[*.md]
+trim_trailing_whitespace = false
+
+# PowerShell: CRLF for Windows compatibility
+[*.ps1]
+end_of_line = lf
+indent_style = space
+indent_size = 4
+
+# Batch files: CRLF required
+[*.{bat,cmd}]
+end_of_line = lf

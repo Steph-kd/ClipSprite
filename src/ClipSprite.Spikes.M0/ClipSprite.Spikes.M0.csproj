@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    M0 spike host for Task 0.2A (clipboard semantics + keyboard hook).
+    Console only: no WPF, no WindowsForms, no System.Drawing, no NuGet package.
+    Never shipped with the product (IsPackable=false), built only to measure.
+  -->
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <!-- Only this project needs unsafe: the keyboard hook callback works on raw
+         memory. ClipSprite.Core and ClipSprite.Platform.Windows stay safe. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ClipSprite.Core\ClipSprite.Core.csproj" />
+    <ProjectReference Include="..\ClipSprite.Platform.Windows\ClipSprite.Platform.Windows.csproj" />
+  </ItemGroup>
+
+</Project>

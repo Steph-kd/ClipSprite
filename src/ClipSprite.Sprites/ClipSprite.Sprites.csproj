@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <OutputType>Library</OutputType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Task 0.2B-1: raster decode / offscreen draw. Native libSkiaSharp.dll
+         rides along via the Win32 native-assets package. -->
+    <PackageReference Include="SkiaSharp" />
+    <PackageReference Include="SkiaSharp.NativeAssets.Win32" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ClipSprite.Core\ClipSprite.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Assets\red-panda.png" />
+    <EmbeddedResource Include="Assets\cheering-puppy.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- M2-4I J-2: the frame cache is internal by contract; the cache tests
+         live in the Sprites suite. -->
+    <InternalsVisibleTo Include="ClipSprite.Sprites.Tests" />
+  </ItemGroup>
+
+</Project>

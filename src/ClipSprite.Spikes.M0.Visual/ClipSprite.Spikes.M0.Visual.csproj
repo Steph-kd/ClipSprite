@@ -1,0 +1,47 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    M0 spike host for Task 0.2B-1: transparent overlay (route A / route B),
+    UIA selection probe, emoji colour check, sprite decode, SQLite/FTS, and a
+    small end-to-end demo.
+
+    OutputType is Exe, not WinExe: this spike writes metrics to stdout and
+    returns an exit code, and WinExe detaches the console so stdout disappears.
+    Never shipped with the product (IsPackable=false), built only to measure.
+  -->
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <!-- WPF is needed for route A (AllowsTransparency) and for the UIA self-test
+         window. Not a product UI: nothing here ships. -->
+    <UseWPF>true</UseWPF>
+    <IsPackable>false</IsPackable>
+    <!-- Route B hands raw BGRA pointers to UpdateLayeredWindow. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="SkiaSharp" />
+    <PackageReference Include="SkiaSharp.NativeAssets.Win32" />
+  </ItemGroup>
+
+  <!--
+    The image fixtures are generated in code, not checked in (see
+    tests\ClipSprite.Sprites.Tests\TestAssets.cs). The spike must decode exactly
+    the bytes the unit tests assert on, so the file is linked rather than copied:
+    one source of truth, and still no binary asset in the repository.
+  -->
+  <ItemGroup>
+    <Compile Include="..\..\tests\ClipSprite.Sprites.Tests\TestAssets.cs" Link="Sprites\TestAssets.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ClipSprite.Core\ClipSprite.Core.csproj" />
+    <ProjectReference Include="..\ClipSprite.Platform.Windows\ClipSprite.Platform.Windows.csproj" />
+    <ProjectReference Include="..\ClipSprite.Sprites\ClipSprite.Sprites.csproj" />
+    <ProjectReference Include="..\ClipSprite.Storage\ClipSprite.Storage.csproj" />
+  </ItemGroup>
+
+</Project>

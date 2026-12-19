@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<assembly manifestVersion="1.0" xmlns="urn:schemas-microsoft-com:asm.v1">
+  <assemblyIdentity version="1.0.0.0" name="ClipSprite.Spikes.M0.Visual.app" />
+
+  <!--
+    Per-Monitor V2 DPI awareness (task 0.2B-1 Step 3). Physically correct overlay
+    placement on a mixed-DPI multi-monitor setup depends on this: without it the
+    process is virtualised to the primary monitor's DPI and the window rect comes
+    back scaled. The spike also records GetDpiForWindow at runtime.
+  -->
+  <application xmlns="urn:schemas-microsoft-com:asm.v3">
+    <windowsSettings>
+      <dpiAware xmlns="http://schemas.microsoft.com/SMI/2005/WindowsSettings">true/pm</dpiAware>
+      <dpiAwareness xmlns="http://schemas.microsoft.com/SMI/2016/WindowsSettings">PerMonitorV2, PerMonitor</dpiAwareness>
+    </windowsSettings>
+  </application>
+</assembly>

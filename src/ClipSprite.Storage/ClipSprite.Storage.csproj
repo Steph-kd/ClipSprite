@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <OutputType>Library</OutputType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Task 0.2B-1: history index. Bundles SQLitePCLRaw.bundle_e_sqlite3,
+         which carries e_sqlite3.dll. -->
+    <PackageReference Include="Microsoft.Data.Sqlite" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ClipSprite.Core\ClipSprite.Core.csproj" />
+  </ItemGroup>
+
+</Project>

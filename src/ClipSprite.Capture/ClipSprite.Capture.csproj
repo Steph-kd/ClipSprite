@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <OutputType>Library</OutputType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ClipSprite.Core\ClipSprite.Core.csproj" />
+    <ProjectReference Include="..\ClipSprite.Platform.Windows\ClipSprite.Platform.Windows.csproj" />
+    <ProjectReference Include="..\ClipSprite.Storage\ClipSprite.Storage.csproj" />
+    <!--
+      Task M2-1 §5.5: image captures get a 96 px thumbnail made by
+      ThumbnailFactory. Same reasoning as the platform reference: Sprites owns
+      the pinned SkiaSharp package, and the task book allows no new packages.
+    -->
+    <ProjectReference Include="..\ClipSprite.Sprites\ClipSprite.Sprites.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="ClipSprite.Capture.Tests" />
+  </ItemGroup>
+
+</Project>

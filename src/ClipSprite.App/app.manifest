@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<assembly manifestVersion="1.0" xmlns="urn:schemas-microsoft-com:asm.v1">
+  <assemblyIdentity version="1.0.0.0" name="ClipSprite.App" />
+
+  <!--
+    Per-Monitor V2 DPI awareness (task M2-4A, defect D).
+
+    Without this the process is virtualised to the primary monitor's DPI: on a
+    150% secondary monitor the foreground window rect comes back scaled, the
+    halo is drawn around a rectangle that is 1.5x too small and offset, and the
+    error grows with the distance from the origin. With PerMonitorV2 the
+    coordinates Win32 and UIA hand us are physical pixels on every monitor, which
+    is the same space the layered overlay window places itself in.
+
+    "true/pm" is the pre-1703 spelling; "PerMonitorV2, PerMonitor" is the
+    fallback chain for older builds. Same declaration the M0.Visual spike used to
+    prove overlay placement (src/ClipSprite.Spikes.M0.Visual/app.manifest).
+  -->
+  <application xmlns="urn:schemas-microsoft-com:asm.v3">
+    <windowsSettings>
+      <dpiAware xmlns="http://schemas.microsoft.com/SMI/2005/WindowsSettings">true/pm</dpiAware>
+      <dpiAwareness xmlns="http://schemas.microsoft.com/SMI/2016/WindowsSettings">PerMonitorV2, PerMonitor</dpiAwareness>
+    </windowsSettings>
+  </application>
+
+  <!-- Windows 10/11 as the declared target; without this the loader may apply
+       compatibility shims to an otherwise unlabelled executable. -->
+  <compatibility xmlns="urn:schemas-microsoft-com:compatibility.v1">
+    <application>
+      <supportedOS Id="{8e0f7a12-bfb3-4fe8-b9a5-48fd50a15a9a}" />
+    </application>
+  </compatibility>
+</assembly>

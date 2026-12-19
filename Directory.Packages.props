@@ -1,0 +1,31 @@
+<Project>
+
+  <!--
+    Central package version management (CPM) for ClipSprite.
+    Only test-related packages are allowed here for now.
+    Product dependencies are added per-task, always via these versions.
+  -->
+
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <CentralPackageTransitivePinningEnabled>false</CentralPackageTransitivePinningEnabled>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageVersion Include="xunit" Version="2.9.3" />
+    <PackageVersion Include="xunit.runner.visualstudio" Version="3.1.4" />
+  </ItemGroup>
+
+  <!--
+    Task 0.2B-1 (2026-11-11): the three product dependencies this task is
+    allowed to introduce, pinned to exact versions (no floating). Appended
+    only - no existing line above was changed.
+  -->
+  <ItemGroup>
+    <PackageVersion Include="SkiaSharp" Version="4.155.0" />
+    <PackageVersion Include="SkiaSharp.NativeAssets.Win32" Version="4.155.0" />
+    <PackageVersion Include="Microsoft.Data.Sqlite" Version="10.0.15" />
+  </ItemGroup>
+
+</Project>

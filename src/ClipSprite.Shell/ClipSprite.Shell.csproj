@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <OutputType>Library</OutputType>
+    <!-- Shell is pure logic: settings, bootstrap, single instance, close
+         policy, popup metrics and startup command. No WPF type lives here. -->
+    <UseWPF>false</UseWPF>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ClipSprite.Core\ClipSprite.Core.csproj" />
+    <ProjectReference Include="..\ClipSprite.Storage\ClipSprite.Storage.csproj" />
+    <ProjectReference Include="..\ClipSprite.Capture\ClipSprite.Capture.csproj" />
+    <!--
+      Task M1-2B 5.4 puts the pure overlay placement in this project, and it is
+      specified to reuse Platform.Windows' OverlayGeometry.Place rather than
+      re-deriving the halo inflation. Only that geometry and the UIA probe
+      result type are used; no WPF type is referenced, so UseWPF stays false.
+    -->
+    <ProjectReference Include="..\ClipSprite.Platform.Windows\ClipSprite.Platform.Windows.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="ClipSprite.Shell.Tests" />
+  </ItemGroup>
+
+</Project>

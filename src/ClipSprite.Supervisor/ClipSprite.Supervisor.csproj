@@ -1,0 +1,52 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <!-- M2-4H H-2: -windows only because ClipSprite.Core targets it; the
+         supervisor itself calls no Windows-only API, no WPF, no WinForms. -->
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <!-- Task M2-4H H-2: no window, no tray, no WPF. The whole process is the
+         watch loop; WinExe keeps a console window from flashing. -->
+    <UseWPF>false</UseWPF>
+    <UseWindowsForms>false</UseWindowsForms>
+    <AssemblyName>ClipSprite.Supervisor</AssemblyName>
+
+    <!-- Budget: resident working set <= 10 MB. The feature switches below are
+         what keep the process lean; the publish step also strips PDBs like the
+         app's does.
+         Trimming is deliberately OFF: the supervisor ships inside the app's
+         self-contained folder, whose framework assemblies are untrimmed, and a
+         trimmed host cannot bind against them (it fails at start-up with
+         "Could not load file or assembly 'System.Runtime'"). One folder, one
+         framework, no trim. Only the four files this project owns are copied
+         into the app's publish folder: the framework and Core assemblies there
+         come from the app's own untrimmed publish. -->
+    <PublishTrimmed>false</PublishTrimmed>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <UseSystemResourceKeys>true</UseSystemResourceKeys>
+    <EventSourceSupport>false</EventSourceSupport>
+    <MetadataUpdaterSupport>false</MetadataUpdaterSupport>
+    <DebuggerSupport>false</DebuggerSupport>
+    <NullabilityInfoContextSupport>false</NullabilityInfoContextSupport>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <TieredCompilation>false</TieredCompilation>
+    <TieredPGO>false</TieredPGO>
+    <ServerGarbageCollection>false</ServerGarbageCollection>
+    <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
+    <UseReadyToRun>false</UseReadyToRun>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Core is plain BCL code (no WPF, no Skia); the supervisor borrows the
+         contract constants and the heartbeat format from it. -->
+    <ProjectReference Include="..\ClipSprite.Core\ClipSprite.Core.csproj" />
+  </ItemGroup>
+
+  <!-- Same rule as the app: the shipped folder ships no debug symbols. -->
+  <Target Name="StripPublishPdbs" AfterTargets="ComputeFilesToPublish">
+    <ItemGroup>
+      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" Condition="'%(Extension)' == '.pdb'" />
+    </ItemGroup>
+  </Target>
+
+</Project>

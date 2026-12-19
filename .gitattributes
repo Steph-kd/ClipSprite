@@ -1,0 +1,3 @@
+# ClipSprite 行尾策略：仓库内文本一律 LF（由 .editorconfig 与任务验收共同约束），
+# git 不做任何行尾转换与 normalization，保证磁盘字节与提交字节完全一致，证据可复现。
+* -text

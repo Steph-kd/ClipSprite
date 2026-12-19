@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "name": "photo",
+  "description": "保留原始背景的照片式追踪；使用更多颜色层以接近原图。",
+  "background": {
+    "mode": "none"
+  },
+  "trace": {
+    "preset": "photo",
+    "hierarchical": "stacked",
+    "mode": "spline",
+    "filter_speckle": 1,
+    "color_precision": 8,
+    "gradient_step": 4,
+    "simplify": 0.8,
+    "max_colors": 128,
+    "optimize": 2,
+    "path_precision": 2
+  },
+  "render": {
+    "preview_max_px": 1600,
+    "checker_size": 24
+  }
+}

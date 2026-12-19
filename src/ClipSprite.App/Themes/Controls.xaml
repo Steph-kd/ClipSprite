@@ -1,0 +1,953 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <!-- ======================================================================
+       Control templates — Scheme C (Frosted Glass / Mica).
+
+       Softer pill geometry, crisp high-contrast states, clean glass borders,
+       and zero muddy DropShadowEffect halos on tiny chrome.
+       ====================================================================== -->
+
+  <!-- ============================== Buttons ============================== -->
+
+  <Style x:Key="CsButtonBase" TargetType="Button">
+    <Setter Property="FontFamily" Value="{DynamicResource CsFontUi}" />
+    <Setter Property="FontSize" Value="12.5" />
+    <Setter Property="FontWeight" Value="Medium" />
+    <Setter Property="MinHeight" Value="30" />
+    <Setter Property="Padding" Value="15,0" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+    <Setter Property="SnapsToDevicePixels" Value="True" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Background" Value="{DynamicResource CsGlassControl}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource CsHairline}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="Foreground" Value="{DynamicResource CsTextPrimary}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="Button">
+          <Border x:Name="Chrome"
+                  Background="{TemplateBinding Background}"
+                  BorderBrush="{TemplateBinding BorderBrush}"
+                  BorderThickness="{TemplateBinding BorderThickness}"
+                  CornerRadius="{DynamicResource CsRadiusPill}"
+                  SnapsToDevicePixels="True">
+            <ContentPresenter Margin="{TemplateBinding Padding}"
+                              HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                              VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                              RecognizesAccessKey="True" />
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter TargetName="Chrome" Property="Background" Value="{DynamicResource CsSurface}" />
+              <Setter TargetName="Chrome" Property="BorderBrush" Value="{DynamicResource CsTextTertiary}" />
+            </Trigger>
+            <Trigger Property="IsPressed" Value="True">
+              <Setter TargetName="Chrome" Property="Opacity" Value="0.82" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+              <Setter TargetName="Chrome" Property="Opacity" Value="0.45" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <Style x:Key="CsButtonPrimary" TargetType="Button" BasedOn="{StaticResource CsButtonBase}">
+    <Setter Property="Background" Value="{DynamicResource CsAccent}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource CsAccent}" />
+    <Setter Property="Foreground" Value="{DynamicResource CsOnAccent}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="MinHeight" Value="30" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="Button">
+          <Border x:Name="Chrome"
+                  Background="{TemplateBinding Background}"
+                  BorderBrush="{TemplateBinding BorderBrush}"
+                  BorderThickness="{TemplateBinding BorderThickness}"
+                  CornerRadius="{DynamicResource CsRadiusPill}"
+                  SnapsToDevicePixels="True">
+            <ContentPresenter Margin="{TemplateBinding Padding}"
+                              HorizontalAlignment="Center"
+                              VerticalAlignment="Center"
+                              RecognizesAccessKey="True" />
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter TargetName="Chrome" Property="Opacity" Value="0.90" />
+            </Trigger>
+            <Trigger Property="IsPressed" Value="True">
+              <Setter TargetName="Chrome" Property="Opacity" Value="0.78" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+              <Setter TargetName="Chrome" Property="Opacity" Value="0.40" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <Style x:Key="CsButtonSecondary" TargetType="Button" BasedOn="{StaticResource CsButtonBase}" />
+
+  <Style x:Key="CsButtonGhost" TargetType="Button" BasedOn="{StaticResource CsButtonBase}">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource CsTextSecondary}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="Button">
+          <Border x:Name="Chrome"
+                  Background="{TemplateBinding Background}"
+                  BorderBrush="{TemplateBinding BorderBrush}"
+                  BorderThickness="{TemplateBinding BorderThickness}"
+                  CornerRadius="{DynamicResource CsRadiusChip}"
+                  SnapsToDevicePixels="True">
+            <ContentPresenter Margin="{TemplateBinding Padding}"
+                              HorizontalAlignment="Center"
+                              VerticalAlignment="Center"
+                              RecognizesAccessKey="True" />
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter TargetName="Chrome" Property="Background" Value="{DynamicResource CsGlassControl}" />
+              <Setter Property="Foreground" Value="{DynamicResource CsTextPrimary}" />
+            </Trigger>
+            <Trigger Property="IsPressed" Value="True">
+              <Setter TargetName="Chrome" Property="Background" Value="{DynamicResource CsFillStrong}" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+              <Setter TargetName="Chrome" Property="Opacity" Value="0.45" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <Style x:Key="CsPencilButton" TargetType="Button" BasedOn="{StaticResource CsButtonGhost}">
+    <Setter Property="Width" Value="20" />
+    <Setter Property="Height" Value="20" />
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="Button">
+          <Border x:Name="Chrome"
+                  Background="{TemplateBinding Background}"
+                  BorderBrush="{TemplateBinding BorderBrush}"
+                  BorderThickness="{TemplateBinding BorderThickness}"
+                  CornerRadius="{DynamicResource CsRadiusChip}"
+                  SnapsToDevicePixels="True">
+            <ContentPresenter Margin="{TemplateBinding Padding}"
+                              HorizontalAlignment="Center"
+                              VerticalAlignment="Center"
+                              RecognizesAccessKey="True" />
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsKeyboardFocused" Value="True">
+              <Setter TargetName="Chrome" Property="BorderBrush" Value="{DynamicResource CsTextSecondary}" />
+              <Setter TargetName="Chrome" Property="BorderThickness" Value="1" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+              <Setter TargetName="Chrome" Property="Opacity" Value="0.45" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <Style x:Key="IconButtonStyle" TargetType="Button" BasedOn="{StaticResource CsButtonGhost}">
+    <Setter Property="Width" Value="28" />
+    <Setter Property="Height" Value="28" />
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="FontSize" Value="13" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+  </Style>
+
+  <!-- Frosted circular window chrome button (Scheme C) -->
+  <Style x:Key="CsWindowButton" TargetType="Button">
+    <Setter Property="Width" Value="28" />
+    <Setter Property="Height" Value="28" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+    <Setter Property="Foreground" Value="{DynamicResource CsCloseIcon}" />
+    <Setter Property="Background" Value="{DynamicResource CsGlassControl}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource CsGlassCardBorder}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="Button">
+          <Border x:Name="Chrome"
+                  CornerRadius="14"
+                  Background="{TemplateBinding Background}"
+                  BorderBrush="{TemplateBinding BorderBrush}"
+                  BorderThickness="{TemplateBinding BorderThickness}">
+            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter TargetName="Chrome" Property="Background" Value="{DynamicResource CsSurface}" />
+              <Setter Property="Foreground" Value="{DynamicResource CsTextPrimary}" />
+            </Trigger>
+            <Trigger Property="IsPressed" Value="True">
+              <Setter TargetName="Chrome" Property="Background" Value="{DynamicResource CsFillStrong}" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <Style x:Key="CsCloseButton" TargetType="Button" BasedOn="{StaticResource CsWindowButton}">
+    <Setter Property="Foreground" Value="{DynamicResource CsCloseIcon}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="Button">
+          <Border x:Name="Chrome"
+                  CornerRadius="14"
+                  Background="{TemplateBinding Background}"
+                  BorderBrush="{TemplateBinding BorderBrush}"
+                  BorderThickness="{TemplateBinding BorderThickness}">
+            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter TargetName="Chrome" Property="Background" Value="{StaticResource CsDangerSoft}" />
+              <Setter TargetName="Chrome" Property="BorderBrush" Value="{StaticResource CsDangerSoft}" />
+              <Setter Property="Foreground" Value="{StaticResource CsDangerIcon}" />
+            </Trigger>
+            <Trigger Property="IsPressed" Value="True">
+              <Setter TargetName="Chrome" Property="Background" Value="{StaticResource CsDangerSoftPressed}" />
+              <Setter Property="Foreground" Value="{StaticResource CsDangerIconPressed}" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- ============================ ToggleButton ============================ -->
+
+  <Style x:Key="CsSwitchToggle" TargetType="ToggleButton">
+    <Setter Property="Width" Value="40" />
+    <Setter Property="Height" Value="22" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ToggleButton">
+          <Grid Width="40" Height="22">
+            <Border x:Name="Rail"
+                    CornerRadius="{DynamicResource CsRadiusToggle}"
+                    Background="{DynamicResource CsGlassRail}"
+                    BorderBrush="{DynamicResource CsHairlineSoft}"
+                    BorderThickness="1" />
+            <Border x:Name="Knob"
+                    Width="16"
+                    Height="16"
+                    Margin="3,0"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Center"
+                    CornerRadius="{DynamicResource CsRadiusThumb}"
+                    Background="{DynamicResource CsSurface}"
+                    BorderBrush="{DynamicResource CsHairline}"
+                    BorderThickness="0.6" />
+          </Grid>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsChecked" Value="True">
+              <Setter TargetName="Rail" Property="Background" Value="{DynamicResource CsAccent}" />
+              <Setter TargetName="Rail" Property="BorderBrush" Value="{DynamicResource CsAccent}" />
+              <Setter TargetName="Knob" Property="HorizontalAlignment" Value="Right" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+              <Setter Property="Opacity" Value="0.45" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- Compact pill segmented control (Scheme C). -->
+  <Style x:Key="CsSegmentRadio" TargetType="RadioButton">
+    <Setter Property="FontFamily" Value="{DynamicResource CsFontUi}" />
+    <Setter Property="FontSize" Value="12.5" />
+    <Setter Property="TextOptions.TextFormattingMode" Value="Display" />
+    <Setter Property="Foreground" Value="{DynamicResource CsTextSecondary}" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+    <Setter Property="MinWidth" Value="78" />
+    <Setter Property="MinHeight" Value="26" />
+    <Setter Property="Padding" Value="13,0" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="RadioButton">
+          <Border x:Name="Chrome"
+                  Padding="{TemplateBinding Padding}"
+                  Background="Transparent"
+                  BorderBrush="Transparent"
+                  BorderThickness="1"
+                  CornerRadius="{DynamicResource CsRadiusSegment}">
+            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter Property="Foreground" Value="{DynamicResource CsTextPrimary}" />
+            </Trigger>
+            <Trigger Property="IsChecked" Value="True">
+              <Setter TargetName="Chrome" Property="Background" Value="{DynamicResource CsSurface}" />
+              <Setter TargetName="Chrome" Property="BorderBrush" Value="{DynamicResource CsAccent2Border}" />
+              <Setter Property="Foreground" Value="{DynamicResource CsTextPrimary}" />
+              <Setter Property="FontWeight" Value="SemiBold" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- Pill multi-select chip for the highlighted edges. -->
+  <Style x:Key="CsChipToggle" TargetType="ToggleButton">
+    <Setter Property="FontFamily" Value="{DynamicResource CsFontUi}" />
+    <Setter Property="FontSize" Value="{StaticResource CsFontLabel}" />
+    <Setter Property="Foreground" Value="{DynamicResource CsTextSecondary}" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+    <Setter Property="MinHeight" Value="26" />
+    <Setter Property="Padding" Value="11,0" />
+    <Setter Property="Margin" Value="5,0,0,0" />
+    <Setter Property="Focusable" Value="True" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ToggleButton">
+          <Border x:Name="Chrome"
+                  Padding="{TemplateBinding Padding}"
+                  Background="{DynamicResource CsGlassControl}"
+                  BorderBrush="{DynamicResource CsGlassCardBorder}"
+                  BorderThickness="1"
+                  CornerRadius="{DynamicResource CsRadiusPill}">
+            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter TargetName="Chrome" Property="Background" Value="{DynamicResource CsSurface}" />
+            </Trigger>
+            <Trigger Property="IsChecked" Value="True">
+              <Setter TargetName="Chrome" Property="Background" Value="{DynamicResource CsAccentSoft}" />
+              <Setter TargetName="Chrome" Property="BorderBrush" Value="{DynamicResource CsAccent2Border}" />
+              <Setter Property="Foreground" Value="{DynamicResource CsAccent}" />
+              <Setter Property="FontWeight" Value="SemiBold" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <Style x:Key="CsSlotButton" TargetType="Button">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="Button">
+          <Border Background="Transparent">
+            <ContentPresenter />
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- ============================== CheckBox ============================= -->
+
+  <Style TargetType="CheckBox">
+    <Setter Property="FontFamily" Value="{DynamicResource CsFontUi}" />
+    <Setter Property="FontSize" Value="{StaticResource CsFontBody}" />
+    <Setter Property="Foreground" Value="{DynamicResource CsTextPrimary}" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="CheckBox">
+          <StackPanel Orientation="Horizontal" Background="Transparent">
+            <Grid Width="18" Height="18" VerticalAlignment="Center">
+              <Border x:Name="Box"
+                      CornerRadius="{DynamicResource CsRadiusChip}"
+                      Background="{DynamicResource CsGlassInput}"
+                      BorderBrush="{DynamicResource CsHairline}"
+                      BorderThickness="1.5" />
+              <Path x:Name="Check"
+                    Data="M 4,9 L 7.5,12.5 L 14,5"
+                    Stroke="{DynamicResource CsOnAccent}"
+                    StrokeThickness="2"
+                    StrokeStartLineCap="Round"
+                    StrokeEndLineCap="Round"
+                    Visibility="Collapsed" />
+            </Grid>
+            <ContentPresenter Margin="8,0,0,0"
+                              VerticalAlignment="Center"
+                              RecognizesAccessKey="True" />
+          </StackPanel>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsChecked" Value="True">
+              <Setter TargetName="Box" Property="Background" Value="{DynamicResource CsAccent}" />
+              <Setter TargetName="Box" Property="BorderBrush" Value="{DynamicResource CsAccent}" />
+              <Setter TargetName="Check" Property="Visibility" Value="Visible" />
+            </Trigger>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter TargetName="Box" Property="BorderBrush" Value="{DynamicResource CsTextTertiary}" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+              <Setter Property="Opacity" Value="0.45" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- ============================= RadioButton ============================ -->
+
+  <Style TargetType="RadioButton">
+    <Setter Property="FontFamily" Value="{DynamicResource CsFontUi}" />
+    <Setter Property="FontSize" Value="{StaticResource CsFontBody}" />
+    <Setter Property="Foreground" Value="{DynamicResource CsTextPrimary}" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="RadioButton">
+          <StackPanel Orientation="Horizontal" Background="Transparent">
+            <Grid Width="18" Height="18" VerticalAlignment="Center">
+              <Ellipse x:Name="Ring"
+                       Fill="{DynamicResource CsGlassInput}"
+                       Stroke="{DynamicResource CsHairline}"
+                       StrokeThickness="1.5" />
+              <Ellipse x:Name="Dot"
+                       Width="6"
+                       Height="6"
+                       Fill="{DynamicResource CsAccent}"
+                       Visibility="Collapsed" />
+            </Grid>
+            <ContentPresenter Margin="8,0,0,0"
+                              VerticalAlignment="Center"
+                              RecognizesAccessKey="True" />
+          </StackPanel>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsChecked" Value="True">
+              <Setter TargetName="Ring" Property="Stroke" Value="{DynamicResource CsAccent}" />
+              <Setter TargetName="Dot" Property="Visibility" Value="Visible" />
+            </Trigger>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter TargetName="Ring" Property="Stroke" Value="{DynamicResource CsTextTertiary}" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+              <Setter Property="Opacity" Value="0.45" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- ============================ Nav item (icon + label) ============================ -->
+
+  <Style x:Key="CsNavItem" TargetType="RadioButton">
+    <Setter Property="Height" Value="34" />
+    <Setter Property="Margin" Value="0,0,0,3" />
+    <Setter Property="FontFamily" Value="{DynamicResource CsFontUi}" />
+    <Setter Property="FontSize" Value="13" />
+    <Setter Property="FontWeight" Value="Medium" />
+    <Setter Property="Foreground" Value="{DynamicResource CsTextSecondary}" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="RadioButton">
+          <Border x:Name="Chrome"
+                  Background="Transparent"
+                  BorderBrush="Transparent"
+                  BorderThickness="1"
+                  CornerRadius="10">
+            <StackPanel Margin="11,0,11,0"
+                        Orientation="Horizontal"
+                        VerticalAlignment="Center">
+              <Path x:Name="IconGlyph"
+                    Width="15"
+                    Height="15"
+                    Margin="0,0,9,0"
+                    Stretch="Uniform"
+                    VerticalAlignment="Center"
+                    Data="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}, Converter={x:Null}}"
+                    Stroke="{Binding Foreground, RelativeSource={RelativeSource TemplatedParent}}"
+                    StrokeThickness="1.75"
+                    StrokeStartLineCap="Round"
+                    StrokeEndLineCap="Round"
+                    StrokeLineJoin="Round"
+                    Fill="Transparent"
+                    Visibility="Collapsed" />
+              <ContentPresenter VerticalAlignment="Center" />
+            </StackPanel>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter TargetName="Chrome" Property="Background" Value="{DynamicResource CsFill}" />
+              <Setter Property="Foreground" Value="{DynamicResource CsTextPrimary}" />
+            </Trigger>
+            <Trigger Property="IsChecked" Value="True">
+              <Setter TargetName="Chrome" Property="Background" Value="{DynamicResource CsGlassCard}" />
+              <Setter TargetName="Chrome" Property="BorderBrush" Value="{DynamicResource CsAccent2Border}" />
+              <Setter Property="Foreground" Value="{DynamicResource CsAccent}" />
+              <Setter Property="FontWeight" Value="SemiBold" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- Floating glass NavItem supporting an attached vector path icon via Content -->
+  <Style x:Key="CsGlassNavItem" TargetType="RadioButton">
+    <Setter Property="Height" Value="34" />
+    <Setter Property="Margin" Value="0,0,0,3" />
+    <Setter Property="FontFamily" Value="{DynamicResource CsFontUi}" />
+    <Setter Property="FontSize" Value="13" />
+    <Setter Property="FontWeight" Value="Medium" />
+    <Setter Property="Foreground" Value="{DynamicResource CsTextSecondary}" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="RadioButton">
+          <Border x:Name="Chrome"
+                  Background="Transparent"
+                  BorderBrush="Transparent"
+                  BorderThickness="1"
+                  CornerRadius="{DynamicResource CsRadiusChip}">
+            <ContentPresenter Margin="11,0,10,0" VerticalAlignment="Center" />
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter TargetName="Chrome" Property="Background" Value="{DynamicResource CsFill}" />
+              <Setter Property="Foreground" Value="{DynamicResource CsTextPrimary}" />
+            </Trigger>
+            <Trigger Property="IsChecked" Value="True">
+              <Setter TargetName="Chrome" Property="Background" Value="{DynamicResource CsAccentSoft}" />
+              <Setter TargetName="Chrome" Property="BorderBrush" Value="{DynamicResource CsAccent2Border}" />
+              <Setter Property="Foreground" Value="{DynamicResource CsAccent}" />
+              <Setter Property="FontWeight" Value="SemiBold" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- =============================== Slider =============================== -->
+
+  <Style x:Key="CsSliderThumb" TargetType="Thumb">
+    <Setter Property="Width" Value="16" />
+    <Setter Property="Height" Value="16" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="Thumb">
+          <Border CornerRadius="{DynamicResource CsRadiusThumb}"
+                  Background="{DynamicResource CsSurface}"
+                  BorderBrush="{DynamicResource CsHairline}"
+                  BorderThickness="1" />
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <Style x:Key="CsSliderFilled" TargetType="RepeatButton">
+    <Setter Property="Focusable" Value="False" />
+    <Setter Property="IsTabStop" Value="False" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="RepeatButton">
+          <Border Height="4"
+                  VerticalAlignment="Center"
+                  CornerRadius="{DynamicResource CsRadiusMini}"
+                  Background="{DynamicResource CsAccentDualBrush}" />
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <Style x:Key="CsSliderEmpty" TargetType="RepeatButton">
+    <Setter Property="Focusable" Value="False" />
+    <Setter Property="IsTabStop" Value="False" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="RepeatButton">
+          <Border Height="4" VerticalAlignment="Center" Background="Transparent" />
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <Style TargetType="Slider">
+    <Setter Property="Height" Value="24" />
+    <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+    <Setter Property="IsMoveToPointEnabled" Value="True" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="Slider">
+          <Grid Height="24" Background="Transparent">
+            <Border Height="4"
+                    VerticalAlignment="Center"
+                    CornerRadius="2"
+                    Background="{DynamicResource CsGlassRail}" />
+            <Track x:Name="PART_Track">
+              <Track.DecreaseRepeatButton>
+                <RepeatButton Style="{StaticResource CsSliderFilled}"
+                              Command="{x:Static Slider.DecreaseLarge}" />
+              </Track.DecreaseRepeatButton>
+              <Track.Thumb>
+                <Thumb Style="{StaticResource CsSliderThumb}" />
+              </Track.Thumb>
+              <Track.IncreaseRepeatButton>
+                <RepeatButton Style="{StaticResource CsSliderEmpty}"
+                              Command="{x:Static Slider.IncreaseLarge}" />
+              </Track.IncreaseRepeatButton>
+            </Track>
+          </Grid>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsEnabled" Value="False">
+              <Setter Property="Opacity" Value="0.45" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- ============================== ComboBox ============================== -->
+
+  <Style x:Key="CsComboToggle" TargetType="ToggleButton">
+    <Setter Property="Focusable" Value="False" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ToggleButton">
+          <Border Background="Transparent" />
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <Style TargetType="ComboBoxItem">
+    <Setter Property="FontFamily" Value="{DynamicResource CsFontUi}" />
+    <Setter Property="FontSize" Value="12.5" />
+    <Setter Property="Foreground" Value="{DynamicResource CsTextPrimary}" />
+    <Setter Property="Padding" Value="10,7" />
+    <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ComboBoxItem">
+          <Border x:Name="Chrome"
+                  Margin="2,1"
+                  Padding="{TemplateBinding Padding}"
+                  CornerRadius="{DynamicResource CsRadiusMini}"
+                  Background="Transparent">
+            <ContentPresenter />
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsHighlighted" Value="True">
+              <Setter TargetName="Chrome" Property="Background" Value="{DynamicResource CsFill}" />
+            </Trigger>
+            <Trigger Property="IsSelected" Value="True">
+              <Setter TargetName="Chrome" Property="Background" Value="{DynamicResource CsAccentSoft}" />
+              <Setter Property="Foreground" Value="{DynamicResource CsAccent}" />
+              <Setter Property="FontWeight" Value="SemiBold" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <Style TargetType="ComboBox">
+    <Setter Property="FontFamily" Value="{DynamicResource CsFontUi}" />
+    <Setter Property="FontSize" Value="12.5" />
+    <Setter Property="Foreground" Value="{DynamicResource CsTextPrimary}" />
+    <Setter Property="Height" Value="30" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ComboBox">
+          <Grid>
+            <Border x:Name="Chrome"
+                    Background="{DynamicResource CsGlassControl}"
+                    BorderBrush="{DynamicResource CsGlassCardBorder}"
+                    BorderThickness="1"
+                    CornerRadius="{DynamicResource CsRadiusPill}" />
+            <ToggleButton Style="{StaticResource CsComboToggle}"
+                          ClickMode="Press"
+                          IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" />
+            <ContentPresenter Margin="13,0,28,0"
+                              VerticalAlignment="Center"
+                              IsHitTestVisible="False"
+                              Content="{TemplateBinding SelectionBoxItem}"
+                              ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                              ContentStringFormat="{TemplateBinding SelectionBoxItemStringFormat}" />
+            <Path Width="10"
+                  Height="6"
+                  Margin="0,0,12,0"
+                  HorizontalAlignment="Right"
+                  VerticalAlignment="Center"
+                  Data="M 0,0 L 5,5 L 10,0"
+                  Stroke="{DynamicResource CsTextSecondary}"
+                  StrokeThickness="1.5"
+                  StrokeStartLineCap="Round"
+                  StrokeEndLineCap="Round"
+                  StrokeLineJoin="Round"
+                  IsHitTestVisible="False" />
+            <Popup x:Name="PART_Popup"
+                   Placement="Bottom"
+                   IsOpen="{TemplateBinding IsDropDownOpen}"
+                   AllowsTransparency="True"
+                   Focusable="False"
+                   PopupAnimation="Fade">
+              <Border Margin="0,5,0,0"
+                      MinWidth="{TemplateBinding ActualWidth}"
+                      MaxHeight="260"
+                      Background="{DynamicResource CsGlassCard}"
+                      BorderBrush="{DynamicResource CsGlassCardBorder}"
+                      BorderThickness="1"
+                      CornerRadius="{DynamicResource CsRadiusCard}">
+                <ScrollViewer Margin="4" VerticalScrollBarVisibility="Auto">
+                  <ItemsPresenter />
+                </ScrollViewer>
+              </Border>
+            </Popup>
+          </Grid>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter TargetName="Chrome" Property="Background" Value="{DynamicResource CsSurface}" />
+            </Trigger>
+            <Trigger Property="IsKeyboardFocusWithin" Value="True">
+              <Setter TargetName="Chrome" Property="BorderBrush" Value="{DynamicResource CsAccent}" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+              <Setter Property="Opacity" Value="0.45" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- =============================== TextBox ============================== -->
+
+  <Style x:Key="CsTextBox" TargetType="TextBox">
+    <Setter Property="FontFamily" Value="{DynamicResource CsFontUi}" />
+    <Setter Property="FontSize" Value="{StaticResource CsFontBody}" />
+    <Setter Property="Foreground" Value="{DynamicResource CsTextPrimary}" />
+    <Setter Property="CaretBrush" Value="{DynamicResource CsAccent}" />
+    <Setter Property="SelectionBrush" Value="{DynamicResource CsAccent}" />
+    <Setter Property="Height" Value="30" />
+    <Setter Property="Padding" Value="12,0" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="TextBox">
+          <Border x:Name="Chrome"
+                  Background="{DynamicResource CsGlassInput}"
+                  BorderBrush="{DynamicResource CsHairline}"
+                  BorderThickness="1"
+                  CornerRadius="{DynamicResource CsRadiusControl}">
+            <ScrollViewer x:Name="PART_ContentHost"
+                          Margin="{TemplateBinding Padding}"
+                          VerticalAlignment="Center" />
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsKeyboardFocusWithin" Value="True">
+              <Setter TargetName="Chrome" Property="Background" Value="{DynamicResource CsSurface}" />
+              <Setter TargetName="Chrome" Property="BorderBrush" Value="{DynamicResource CsAccent}" />
+            </Trigger>
+            <Trigger Property="Tag" Value="invalid">
+              <Setter TargetName="Chrome" Property="BorderBrush" Value="{StaticResource CsDanger}" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+              <Setter Property="Opacity" Value="0.45" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- ============================== ScrollBar ============================= -->
+
+  <Style x:Key="CsScrollThumb" TargetType="Thumb">
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="Thumb">
+          <Border CornerRadius="2.5" Background="#3864748B" />
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <Style TargetType="ScrollBar">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Width" Value="5" />
+    <Setter Property="MinWidth" Value="5" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ScrollBar">
+          <Grid Background="Transparent">
+            <Track x:Name="PART_Track" Orientation="{TemplateBinding Orientation}">
+              <Track.DecreaseRepeatButton>
+                <RepeatButton Style="{StaticResource CsSliderEmpty}" />
+              </Track.DecreaseRepeatButton>
+              <Track.Thumb>
+                <Thumb Style="{StaticResource CsScrollThumb}" />
+              </Track.Thumb>
+              <Track.IncreaseRepeatButton>
+                <RepeatButton Style="{StaticResource CsSliderEmpty}" />
+              </Track.IncreaseRepeatButton>
+            </Track>
+          </Grid>
+          <ControlTemplate.Triggers>
+            <Trigger Property="Orientation" Value="Vertical">
+              <Setter TargetName="PART_Track" Property="IsDirectionReversed" Value="True" />
+            </Trigger>
+            <Trigger Property="Orientation" Value="Horizontal">
+              <Setter Property="Height" Value="5" />
+              <Setter Property="Width" Value="Auto" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- ============================== ProgressBar ============================ -->
+
+  <Style TargetType="ProgressBar">
+    <Setter Property="Height" Value="6" />
+    <Setter Property="Foreground" Value="{DynamicResource CsAccent}" />
+    <Setter Property="Background" Value="{DynamicResource CsGlassRail}" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ProgressBar">
+          <Grid x:Name="TemplateRoot" SnapsToDevicePixels="True">
+            <Border Background="{TemplateBinding Background}"
+                    CornerRadius="3" />
+            <Grid x:Name="PART_Track">
+              <Border x:Name="PART_Indicator"
+                      HorizontalAlignment="Left"
+                      Background="{TemplateBinding Foreground}"
+                      CornerRadius="3" />
+            </Grid>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- ============================ Settings rows ============================ -->
+
+  <Style x:Key="RowStacked" TargetType="Border">
+    <Setter Property="MinHeight" Value="48" />
+    <Setter Property="BorderBrush" Value="{DynamicResource CsHairlineSoft}" />
+    <Setter Property="BorderThickness" Value="0,0,0,1" />
+    <Setter Property="Padding" Value="0,11" />
+  </Style>
+
+  <!-- Filter pill RadioButton for HistoryPopupWindow (Scheme C) -->
+  <Style x:Key="CsFilterPill" TargetType="RadioButton">
+    <Setter Property="FontFamily" Value="{DynamicResource CsFontUi}" />
+    <Setter Property="FontSize" Value="11.5" />
+    <Setter Property="FontWeight" Value="Medium" />
+    <Setter Property="Foreground" Value="{DynamicResource CsTextSecondary}" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+    <Setter Property="Margin" Value="0,0,6,0" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="RadioButton">
+          <Border x:Name="Chrome"
+                  Padding="10,4"
+                  Background="{DynamicResource CsGlassControl}"
+                  BorderBrush="{DynamicResource CsGlassCardBorder}"
+                  BorderThickness="1"
+                  CornerRadius="{DynamicResource CsRadiusControl}">
+            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter TargetName="Chrome" Property="Background" Value="{DynamicResource CsSurface}" />
+              <Setter Property="Foreground" Value="{DynamicResource CsTextPrimary}" />
+            </Trigger>
+            <Trigger Property="IsChecked" Value="True">
+              <Setter TargetName="Chrome" Property="Background" Value="{DynamicResource CsAccent}" />
+              <Setter TargetName="Chrome" Property="BorderBrush" Value="{DynamicResource CsAccent}" />
+              <Setter Property="Foreground" Value="{DynamicResource CsOnAccent}" />
+              <Setter Property="FontWeight" Value="SemiBold" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <Style x:Key="CsHelpTip" TargetType="ToolTip">
+    <Setter Property="MaxWidth" Value="292" />
+    <Setter Property="Padding" Value="12,9" />
+    <Setter Property="Background" Value="{DynamicResource CsSurface}" />
+    <Setter Property="Foreground" Value="{DynamicResource CsTextPrimary}" />
+    <Setter Property="FontSize" Value="{StaticResource CsFontLabel}" />
+    <Setter Property="FontFamily" Value="{DynamicResource CsFontUi}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource CsHairline}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="HasDropShadow" Value="False" />
+    <Setter Property="Placement" Value="Bottom" />
+    <Setter Property="HorizontalOffset" Value="-6" />
+    <Setter Property="VerticalOffset" Value="6" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ToolTip">
+          <Border Background="{TemplateBinding Background}"
+                  BorderBrush="{TemplateBinding BorderBrush}"
+                  BorderThickness="{TemplateBinding BorderThickness}"
+                  CornerRadius="{DynamicResource CsRadiusControl}"
+                  Padding="{TemplateBinding Padding}">
+            <ContentPresenter>
+              <ContentPresenter.Resources>
+                <Style TargetType="TextBlock">
+                  <Setter Property="TextWrapping" Value="Wrap" />
+                  <Setter Property="LineHeight" Value="19" />
+                  <Setter Property="LineStackingStrategy" Value="BlockLineHeight" />
+                </Style>
+              </ContentPresenter.Resources>
+            </ContentPresenter>
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <Style TargetType="ToolTip" BasedOn="{StaticResource CsHelpTip}">
+    <Setter Property="Padding" Value="9,5" />
+    <Setter Property="VerticalOffset" Value="4" />
+  </Style>
+
+</ResourceDictionary>

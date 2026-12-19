@@ -1,0 +1,153 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+  <!-- ======================================================================
+       ClipSprite design tokens — Scheme C (Frosted Glass / Mica).
+
+       XAML has no native design-token concept, so each colour exists twice:
+       a Color (the token itself) and a SolidColorBrush that references it.
+       ====================================================================== -->
+
+  <!-- Surfaces (luminous Scheme C Frosted Glass / Mica matching approved mockup) -->
+  <Color x:Key="CsBgAppColor">#F1F6FC</Color>
+  <Color x:Key="CsSurfaceColor">#FFFFFF</Color>
+  <Color x:Key="CsSurfaceSunkenColor">#EDF3FA</Color>
+  <Color x:Key="CsFillColor">#F2F6FC</Color>
+  <Color x:Key="CsFillStrongColor">#E4EDF7</Color>
+  <Color x:Key="CsHairlineColor">#DCE6F4</Color>
+  <Color x:Key="CsHairlineSoftColor">#E9F0F8</Color>
+
+  <!-- Glass translucent layers (bright, airy, whisper-soft borders) -->
+  <Color x:Key="CsGlassWindowRimColor">#A9C0D9</Color>
+  <Color x:Key="CsGlassSidebarColor">#EEF4FB</Color>
+  <Color x:Key="CsGlassCardColor">#F8FBFF</Color>
+  <Color x:Key="CsGlassCardBorderColor">#C4D6E8</Color>
+  <Color x:Key="CsGlassFooterColor">#E7EFF8</Color>
+  <Color x:Key="CsGlassControlColor">#F4F8FC</Color>
+  <Color x:Key="CsGlassInputColor">#FFFFFF</Color>
+  <Color x:Key="CsGlassRailColor">#CEDDEE</Color>
+
+  <!-- Text (crisp cool slate, high legibility) -->
+  <Color x:Key="CsTextPrimaryColor">#141D2B</Color>
+  <Color x:Key="CsTextSecondaryColor">#4A5A6E</Color>
+  <Color x:Key="CsTextTertiaryColor">#667589</Color>
+
+  <!-- Accents: user-selected sky glacier blue #4FA9EB -->
+  <Color x:Key="CsAccentColor">#4FA9EB</Color>
+  <Color x:Key="CsAccentSoftColor">#E6F3FC</Color>
+  <Color x:Key="CsAccentBorderColor">#524FA9EB</Color>
+  <Color x:Key="CsDangerColor">#D7463A</Color>
+  <Color x:Key="CsDangerSoftColor">#FDECEC</Color>
+  <Color x:Key="CsDangerSoftPressedColor">#FAD1D1</Color>
+  <Color x:Key="CsCloseIconColor">#4A5A6E</Color>
+  <Color x:Key="CsDangerIconColor">#E5484D</Color>
+  <Color x:Key="CsDangerIconPressedColor">#C62D32</Color>
+  <Color x:Key="CsSuccessColor">#1E8E5A</Color>
+
+  <SolidColorBrush x:Key="CsBgApp" Color="{StaticResource CsBgAppColor}" />
+  <SolidColorBrush x:Key="CsSurface" Color="{StaticResource CsSurfaceColor}" />
+  <SolidColorBrush x:Key="CsSurfaceSunken" Color="{StaticResource CsSurfaceSunkenColor}" />
+  <SolidColorBrush x:Key="CsFill" Color="{StaticResource CsFillColor}" />
+  <SolidColorBrush x:Key="CsFillStrong" Color="{StaticResource CsFillStrongColor}" />
+  <SolidColorBrush x:Key="CsHairline" Color="{StaticResource CsHairlineColor}" />
+  <SolidColorBrush x:Key="CsHairlineSoft" Color="{StaticResource CsHairlineSoftColor}" />
+  <SolidColorBrush x:Key="CsBorderStrong" Color="{StaticResource CsTextSecondaryColor}" />
+
+  <SolidColorBrush x:Key="CsGlassWindowRim" Color="{StaticResource CsGlassWindowRimColor}" />
+  <SolidColorBrush x:Key="CsGlassSidebar" Color="{StaticResource CsGlassSidebarColor}" />
+  <SolidColorBrush x:Key="CsGlassCard" Color="{StaticResource CsGlassCardColor}" />
+  <SolidColorBrush x:Key="CsGlassCardBorder" Color="{StaticResource CsGlassCardBorderColor}" />
+  <SolidColorBrush x:Key="CsGlassFooter" Color="{StaticResource CsGlassFooterColor}" />
+  <SolidColorBrush x:Key="CsGlassControl" Color="{StaticResource CsGlassControlColor}" />
+  <SolidColorBrush x:Key="CsGlassInput" Color="{StaticResource CsGlassInputColor}" />
+  <SolidColorBrush x:Key="CsGlassRail" Color="{StaticResource CsGlassRailColor}" />
+
+  <!-- Signature Scheme C luminous pastel frost window backdrop (matching mockup) -->
+  <LinearGradientBrush x:Key="CsGlassBackdrop" StartPoint="0,0" EndPoint="1,1">
+    <GradientStop Color="#DCE8F5" Offset="0.0" />
+    <GradientStop Color="#E8EFF7" Offset="0.52" />
+    <GradientStop Color="#DEEBE9" Offset="1.0" />
+  </LinearGradientBrush>
+
+  <LinearGradientBrush x:Key="CsGlassPopupBackdrop" StartPoint="0,0" EndPoint="1,1">
+    <GradientStop Color="#DCE8F5" Offset="0.0" />
+    <GradientStop Color="#DEEBE9" Offset="1.0" />
+  </LinearGradientBrush>
+
+  <SolidColorBrush x:Key="CsTextPrimary" Color="{StaticResource CsTextPrimaryColor}" />
+  <SolidColorBrush x:Key="CsTextSecondary" Color="{StaticResource CsTextSecondaryColor}" />
+  <SolidColorBrush x:Key="CsTextTertiary" Color="{StaticResource CsTextTertiaryColor}" />
+  <SolidColorBrush x:Key="CsAccent" Color="{DynamicResource CsAccentColor}" />
+  <SolidColorBrush x:Key="CsAccentSoft" Color="{DynamicResource CsAccentSoftColor}" />
+  <SolidColorBrush x:Key="CsAccentBorder" Color="{StaticResource CsAccentBorderColor}" />
+  <SolidColorBrush x:Key="CsOnAccent" Color="#FFFFFF" />
+  <SolidColorBrush x:Key="CsAccent2" Color="#4FA9EB" />
+  <SolidColorBrush x:Key="CsAccent2Soft" Color="#E6F3FC" />
+  <SolidColorBrush x:Key="CsAccent2Border" Color="#524FA9EB" />
+  <SolidColorBrush x:Key="CsWindowRimBrush" Color="#A9C0D9" />
+  <SolidColorBrush x:Key="CsAccentDualBrush" Color="#4FA9EB" />
+  <SolidColorBrush x:Key="CsAccentLineBrush" Color="#80FFFFFF" />
+  <SolidColorBrush x:Key="CsDanger" Color="{StaticResource CsDangerColor}" />
+  <SolidColorBrush x:Key="CsDangerSoft" Color="{StaticResource CsDangerSoftColor}" />
+  <SolidColorBrush x:Key="CsDangerSoftPressed" Color="{StaticResource CsDangerSoftPressedColor}" />
+  <SolidColorBrush x:Key="CsCloseIcon" Color="{StaticResource CsCloseIconColor}" />
+  <SolidColorBrush x:Key="CsDangerIcon" Color="{StaticResource CsDangerIconColor}" />
+  <SolidColorBrush x:Key="CsDangerIconPressed" Color="{StaticResource CsDangerIconPressedColor}" />
+  <SolidColorBrush x:Key="CsSuccess" Color="{StaticResource CsSuccessColor}" />
+
+  <!-- Radii (Scheme C softer, airy frosted geometry) -->
+  <CornerRadius x:Key="CsRadiusWindow">22</CornerRadius>
+  <CornerRadius x:Key="CsRadiusWindowBottom">0,0,22,22</CornerRadius>
+  <CornerRadius x:Key="CsRadiusPopup">20</CornerRadius>
+  <CornerRadius x:Key="CsRadiusCard">16</CornerRadius>
+  <CornerRadius x:Key="CsRadiusControl">12</CornerRadius>
+  <CornerRadius x:Key="CsRadiusSegment">10</CornerRadius>
+  <CornerRadius x:Key="CsRadiusChip">10</CornerRadius>
+  <CornerRadius x:Key="CsRadiusMini">9</CornerRadius>
+  <CornerRadius x:Key="CsRadiusPill">15</CornerRadius>
+  <CornerRadius x:Key="CsRadiusToggle">11</CornerRadius>
+  <CornerRadius x:Key="CsRadiusThumb">9</CornerRadius>
+  <Thickness x:Key="CsCardBorderThickness">1</Thickness>
+
+  <!-- Type -->
+  <FontFamily x:Key="CsFontUi">Segoe UI Variable Text, Segoe UI, Microsoft YaHei UI</FontFamily>
+  <sys:Double x:Key="CsFontH1">20</sys:Double>
+  <sys:Double x:Key="CsFontBody">13.5</sys:Double>
+  <sys:Double x:Key="CsFontLabel">12</sys:Double>
+  <sys:Double x:Key="CsFontCaption">11</sys:Double>
+
+  <!-- Shadows (clean, feather-light elevation; no muddy edges on tiny controls) -->
+  <DropShadowEffect x:Key="CsShadowWindow"
+                    BlurRadius="48"
+                    ShadowDepth="18"
+                    Opacity="0.16"
+                    Direction="270"
+                    Color="#1F2944" />
+  <DropShadowEffect x:Key="CsShadowCard"
+                    BlurRadius="10"
+                    ShadowDepth="2"
+                    Opacity="0.04"
+                    Direction="270"
+                    Color="#1F2944" />
+  <DropShadowEffect x:Key="CsShadowPopover"
+                    BlurRadius="36"
+                    ShadowDepth="14"
+                    Opacity="0.18"
+                    Direction="270"
+                    Color="#1F2944" />
+
+  <!-- ======================================================================
+       Legacy aliases (pre-M2-2 key names).
+       ====================================================================== -->
+  <SolidColorBrush x:Key="SurfaceBrush" Color="{StaticResource CsSurfaceColor}" />
+  <SolidColorBrush x:Key="SurfaceBorderBrush" Color="{StaticResource CsHairlineColor}" />
+  <SolidColorBrush x:Key="RowHoverBrush" Color="{StaticResource CsFillColor}" />
+  <SolidColorBrush x:Key="RowSelectedBrush" Color="{DynamicResource CsAccentSoftColor}" />
+  <SolidColorBrush x:Key="TextPrimaryBrush" Color="{StaticResource CsTextPrimaryColor}" />
+  <SolidColorBrush x:Key="TextSecondaryBrush" Color="{StaticResource CsTextSecondaryColor}" />
+  <SolidColorBrush x:Key="AccentBrush" Color="{DynamicResource CsAccentColor}" />
+  <SolidColorBrush x:Key="DangerBrush" Color="{StaticResource CsDangerColor}" />
+  <SolidColorBrush x:Key="SuccessBrush" Color="{StaticResource CsSuccessColor}" />
+
+</ResourceDictionary>
