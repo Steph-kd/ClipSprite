@@ -3,7 +3,7 @@
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <AssemblyName>ClipSprite</AssemblyName>
-    <Version>1.0.0</Version>
+    <Version>1.0.1</Version>
     <StartupObject>ClipSprite.App.Program</StartupObject>
     <TargetFramework>net10.0-windows</TargetFramework>
     <UseWPF>true</UseWPF>

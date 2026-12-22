@@ -63,6 +63,10 @@ internal static partial class InputNativeMethods
     [LibraryImport("kernel32.dll")]
     internal static partial uint GetCurrentThreadId();
 
+    /// <summary>Physical state of a key right now; the high bit is "down".</summary>
+    [LibraryImport("user32.dll")]
+    internal static partial short GetAsyncKeyState(int vKey);
+
     // ---- raw input ---------------------------------------------------------
     internal const uint RID_INPUT = 0x10000003;
     internal const uint RIDEV_INPUTSINK = 0x00000100;

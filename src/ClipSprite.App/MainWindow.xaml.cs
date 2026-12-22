@@ -182,7 +182,7 @@ public partial class MainWindow : Window
         AttachPreviewReleaseHooks();
 
         var version = Assembly.GetExecutingAssembly().GetName().Version;
-        VersionText.Text = version is null ? "1.0.0" : version.ToString(3);
+        VersionText.Text = version is null ? "1.0.1" : version.ToString(3);
         ShowSection("halo");
 
         ApplyHelpToolTips();

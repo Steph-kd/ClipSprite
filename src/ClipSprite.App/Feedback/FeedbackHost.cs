@@ -165,16 +165,13 @@ internal sealed class FeedbackHost : IDisposable
     public FeedbackPlan Handle(CaptureEvent captureEvent, long observedAtTickMs = 0)
     {
         var settings = _settings();
-        // Feedback triggers whenever real content genuinely enters the clipboard
-        // (including mouse right-click Copy, toolbar Copy, screenshot Copy, etc.).
-        // Duplicate rewrites of the exact same hash still require an explicit
-        // Ctrl+C/Ctrl+X chord so random selection/left-click rewrites never pop
-        // a false halo.
-        var effectiveEvent = captureEvent.Disposition == CaptureDisposition.Captured
-            && !captureEvent.HasCopyIntent
-            ? captureEvent with { HasCopyIntent = true }
-            : captureEvent;
-        var plan = FeedbackDecision.Decide(settings.Feedback, effectiveEvent, _isPaused());
+        // Whether the user asked for this copy is decided once, by the capture
+        // layer's intent gate (a real copy chord, or a plain click in the process
+        // that wrote the clipboard), and it applies to new and repeated content
+        // alike. New content is NOT evidence of intent by itself: background
+        // tools and browsers write new content to the clipboard too, and that
+        // is what produced a halo for copies nobody made.
+        var plan = FeedbackDecision.Decide(settings.Feedback, captureEvent, _isPaused());
 
         // J-3: the self-write notification of the very write a 复制 click
         // performed must not dismiss the celebration that click just earned.

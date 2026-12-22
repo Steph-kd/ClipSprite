@@ -64,6 +64,13 @@ public partial class App : Application
     /// it, which the gate reads as "no intent" rather than "always".
     /// </summary>
     private ClipSprite.Platform.Windows.Input.KeyboardHook? _keyHook;
+
+    /// <summary>
+    /// The second intent evidence source: when the user last made a plain left
+    /// click. It is what recognises a copy made with the mouse. Null when the
+    /// OS refused it, in which case mouse-made copies stay silent.
+    /// </summary>
+    private ClipSprite.Platform.Windows.Input.MouseClickHook? _mouseHook;
     private AppShellController? _controller;
     private HistoryPopupWindow? _popup;
     private HistoryPopupViewModel? _popupModel;
@@ -370,6 +377,7 @@ public partial class App : Application
         //     never a false one). Install must happen on this thread, the one
         //     that pumps messages.
         InstallIntentHook();
+        InstallMouseIntentHook();
 
         // 7. Capture.
         _capture = new ClipboardCaptureService(
@@ -391,7 +399,7 @@ public partial class App : Application
             intentMode: CopyIntentMode.Strict,
             ownerProbe: OwnerTraceEnabled() ? new ClipboardOwnerProbe() : null);
 
-        Log("intent: mode=content-entered-or-chord");
+        Log("intent: mode=chord-or-click");
 
         if (settings.Capture.Paused)
         {
@@ -1281,6 +1289,33 @@ public partial class App : Application
     }
 
     /// <summary>
+    /// Installs the mouse-click hook, the evidence for copies made with the
+    /// mouse. Best effort: a refusal is logged and the chord path keeps working.
+    /// </summary>
+    private void InstallMouseIntentHook()
+    {
+        var hook = new ClipSprite.Platform.Windows.Input.MouseClickHook();
+        try
+        {
+            if (hook.TryInstall())
+            {
+                _mouseHook = hook;
+                Log("intent: mouse-hook-installed");
+                return;
+            }
+
+            Log("intent: mouse-hook-unavailable error="
+                + hook.InstallError.ToString(System.Globalization.CultureInfo.InvariantCulture));
+        }
+        catch (Exception error)
+        {
+            Log("intent: mouse-hook-failed " + error.GetType().Name);
+        }
+
+        hook.Dispose();
+    }
+
+    /// <summary>
     /// One sample of the intent evidence, taken on the message thread the
     /// instant the clipboard changes. Stays allocation-free apart from the
     /// observation struct: it runs inside the listener's callback budget.
@@ -1293,7 +1328,9 @@ public partial class App : Application
             hook?.LastRealCtrlCTickMs ?? 0,
             hook?.LastRealCtrlXTickMs ?? 0,
             hook?.IsInstalled ?? false,
-            ClipboardOwnerProbe.ForegroundOwns(ownerProcessId));
+            ClipboardOwnerProbe.ForegroundOwns(ownerProcessId),
+            _mouseHook?.LastCleanClickTickMs ?? 0,
+            hook?.LastRealPasteTickMs ?? 0);
     }
 
     /// <summary>
@@ -1375,7 +1412,7 @@ public partial class App : Application
         // marshalled, never touched from here.
         Log(string.Create(
             System.Globalization.CultureInfo.InvariantCulture,
-            $"capture: {captureEvent.Disposition} id={captureEvent.ItemId} reason={captureEvent.Reason} ms={captureEvent.ElapsedMilliseconds:F1}"));
+            $"capture: {captureEvent.Disposition} id={captureEvent.ItemId} reason={captureEvent.Reason} ms={captureEvent.ElapsedMilliseconds:F1} intent={captureEvent.IntentReason ?? "none"}"));
 
         // The feedback layer decides for itself whether this event deserves a
         // window; it needs the ineligible ones too, because "paused", "self
@@ -1628,8 +1665,8 @@ public partial class App : Application
 
         _writeStore?.TrimTo(updated.History.RetentionCount);
 
-        // Copy-intent selector removed: keep strict chord checks for duplicate
-        // rewrites while FeedbackHost shows feedback for every new clipboard capture.
+        // Copy-intent selector removed: a copy needs real evidence - a chord, or
+        // a plain click in the process that wrote the clipboard.
         _capture?.SetIntentMode(CopyIntentMode.Strict);
 
         // S3: re-register the hot key immediately after save. A conflict keeps
@@ -1930,6 +1967,9 @@ public partial class App : Application
             _keyHook?.Uninstall();
             _keyHook?.Dispose();
             _keyHook = null;
+            _mouseHook?.Uninstall();
+            _mouseHook?.Dispose();
+            _mouseHook = null;
         }
         catch (Exception)
         {

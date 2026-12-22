@@ -9,7 +9,7 @@
 <p>
   <img alt="Platform" src="https://img.shields.io/badge/Platform-Windows%2010%2F11%20x64-4FA9EB?style=flat-square" />
   <img alt="Framework" src="https://img.shields.io/badge/.NET-10.0%20WPF-512BD4?style=flat-square" />
-  <img alt="Release" src="https://img.shields.io/badge/Release-1.0.0-19B394?style=flat-square" />
+  <img alt="Release" src="https://img.shields.io/badge/Release-1.0.1-19B394?style=flat-square" />
   <img alt="License" src="https://img.shields.io/badge/License-MIT-64748B?style=flat-square" />
 </p>
 
@@ -86,7 +86,7 @@ When content is copied inside a browser or any desktop app, a soft halo highligh
 
 ## Getting Started
 
-1. Download `ClipSprite-1.0.0-win-x64.exe` from [Releases](../../releases).
+1. Download `ClipSprite-1.0.1-win-x64.exe` from [Releases](../../releases).
 2. Run the executable, choose an installation folder, and optionally create a desktop shortcut or launch immediately.
 3. Once running, ClipSprite stays in the system tray:
    - **Left-click the tray icon** or press `Win+Alt+V` to open clipboard history.
@@ -113,11 +113,11 @@ Publish a single-file executable:
 ```powershell
 dotnet publish src\ClipSprite.App\ClipSprite.App.csproj `
   -c Release -r win-x64 --self-contained true `
-  -p:Version=1.0.0 `
+  -p:Version=1.0.1 `
   -p:PublishSingleFile=true `
   -p:EnableCompressionInSingleFile=true `
   -p:IncludeNativeLibrariesForSelfExtract=true `
-  -o dist\ClipSprite-1.0.0-single-exe
+  -o dist\ClipSprite-1.0.1-single-exe
 ```
 
 ## Project Structure

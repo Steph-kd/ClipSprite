@@ -9,7 +9,7 @@
 <p>
   <img alt="Platform" src="https://img.shields.io/badge/Platform-Windows%2010%2F11%20x64-4FA9EB?style=flat-square" />
   <img alt="Framework" src="https://img.shields.io/badge/.NET-10.0%20WPF-512BD4?style=flat-square" />
-  <img alt="Release" src="https://img.shields.io/badge/Release-1.0.0-19B394?style=flat-square" />
+  <img alt="Release" src="https://img.shields.io/badge/Release-1.0.1-19B394?style=flat-square" />
   <img alt="License" src="https://img.shields.io/badge/License-MIT-64748B?style=flat-square" />
 </p>
 
@@ -86,7 +86,7 @@ ClipSprite 的视觉反馈灵感来源于 Kevin Gosse 的开源项目 [ClipPing]
 
 ## 快速开始
 
-1. 前往 [Releases](../../releases) 下载 `ClipSprite-1.0.0-win-x64.exe`。
+1. 前往 [Releases](../../releases) 下载 `ClipSprite-1.0.1-win-x64.exe`。
 2. 双击运行，在向导中选择存放目录，按需勾选是否创建桌面快捷方式及安装后启动。
 3. 启动后程序常驻系统托盘：
    - **左键点击托盘图标**或按 `Win+Alt+V`：打开剪贴板历史
@@ -113,11 +113,11 @@ dotnet test ClipSprite.sln -c Release
 ```powershell
 dotnet publish src\ClipSprite.App\ClipSprite.App.csproj `
   -c Release -r win-x64 --self-contained true `
-  -p:Version=1.0.0 `
+  -p:Version=1.0.1 `
   -p:PublishSingleFile=true `
   -p:EnableCompressionInSingleFile=true `
   -p:IncludeNativeLibrariesForSelfExtract=true `
-  -o dist\ClipSprite-1.0.0-single-exe
+  -o dist\ClipSprite-1.0.1-single-exe
 ```
 
 ## 项目结构

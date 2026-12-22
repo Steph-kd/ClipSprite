@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <assembly manifestVersion="1.0" xmlns="urn:schemas-microsoft-com:asm.v1">
-  <assemblyIdentity version="1.0.0.0" name="ClipSprite.App" />
+  <assemblyIdentity version="1.0.1.0" name="ClipSprite.App" />
 
   <!--
     Per-Monitor V2 DPI awareness (task M2-4A, defect D).

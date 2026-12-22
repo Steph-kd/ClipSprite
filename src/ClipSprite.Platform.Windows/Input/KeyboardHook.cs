@@ -48,6 +48,11 @@ public sealed class KeyboardHook : IDisposable
     private const ushort VkRightControl = 0xA3;
     private const ushort VkC = 0x43;
     private const ushort VkX = 0x58;
+    private const ushort VkV = 0x56;
+    private const ushort VkInsert = 0x2D;
+    private const ushort VkDelete = 0x2E;
+    private const ushort VkShift = 0x10;
+    private const ushort VkMenu = 0x12;
 
     private readonly InputNativeMethods.HookProcDelegate _hookProcedure; // rooted: the OS keeps only the address
     private readonly long[] _callbackMicroseconds;
@@ -69,6 +74,7 @@ public sealed class KeyboardHook : IDisposable
     private long _realCtrlXDown;
     private long _lastRealCtrlCTickMs;
     private long _lastRealCtrlXTickMs;
+    private long _lastRealPasteTickMs;
     private long _ctrlCDown;
     private long _ctrlXDown;
 
@@ -159,6 +165,13 @@ public sealed class KeyboardHook : IDisposable
 
     /// <summary>Same as <see cref="LastRealCtrlCTickMs"/>, for Ctrl+X.</summary>
     public long LastRealCtrlXTickMs => Interlocked.Read(ref _lastRealCtrlXTickMs);
+
+    /// <summary>
+    /// Tick of the last real paste chord (Ctrl+V or Shift+Insert), or 0. A paste
+    /// makes some programs rewrite the clipboard, and that rewrite must not be
+    /// mistaken for a copy.
+    /// </summary>
+    public long LastRealPasteTickMs => Interlocked.Read(ref _lastRealPasteTickMs);
 
     /// <summary>Callbacks in which the hook thread allocated memory (must stay 0).</summary>
     public int AllocationViolations => Volatile.Read(ref _allocationViolations);
@@ -342,6 +355,9 @@ public sealed class KeyboardHook : IDisposable
     private static long TicksToMicroseconds(long ticks) =>
         (long)(ticks * 1_000_000.0 / Stopwatch.Frequency);
 
+    private static bool KeyIsDown(int virtualKey) =>
+        (InputNativeMethods.GetAsyncKeyState(virtualKey) & 0x8000) != 0;
+
     private IntPtr HookProcedure(int nCode, IntPtr wParam, IntPtr lParam)
     {
         var entry = Stopwatch.GetTimestamp();
@@ -382,17 +398,34 @@ public sealed class KeyboardHook : IDisposable
                     {
                         _controlDown = true;
                     }
-                    else if (_controlDown && virtualKey == VkC)
+                    else if (virtualKey is VkC or VkX or VkV or VkInsert or VkDelete)
                     {
-                        Interlocked.Increment(ref _realCtrlCDown);
-                        Interlocked.Exchange(ref _lastRealCtrlCTickMs, Environment.TickCount64);
-                    }
-                    else if (_controlDown && virtualKey == VkX)
-                    {
-                        // The intent gate needs Ctrl+X too: cut also puts content
-                        // on the clipboard, and the owner expects a celebration.
-                        Interlocked.Increment(ref _realCtrlXDown);
-                        Interlocked.Exchange(ref _lastRealCtrlXTickMs, Environment.TickCount64);
+                        // The flag alone can go stale: a Ctrl release the hook
+                        // never saw (a lock screen, an elevated window) would
+                        // leave it set and turn every later plain C into a
+                        // "Ctrl+C". The physical state is the authority.
+                        var ctrl = _controlDown && KeyIsDown(VkControl);
+                        _controlDown = ctrl;
+                        var shift = KeyIsDown(VkShift);
+                        var alt = KeyIsDown(VkMenu);
+
+                        switch (ClipboardChord.Classify(virtualKey, ctrl, shift, alt))
+                        {
+                            case ClipboardChordKind.Copy:
+                                Interlocked.Increment(ref _realCtrlCDown);
+                                Interlocked.Exchange(ref _lastRealCtrlCTickMs, Environment.TickCount64);
+                                break;
+                            case ClipboardChordKind.Cut:
+                                // The intent gate needs cut too: it also puts
+                                // content on the clipboard, and the owner
+                                // expects a celebration.
+                                Interlocked.Increment(ref _realCtrlXDown);
+                                Interlocked.Exchange(ref _lastRealCtrlXTickMs, Environment.TickCount64);
+                                break;
+                            case ClipboardChordKind.Paste:
+                                Interlocked.Exchange(ref _lastRealPasteTickMs, Environment.TickCount64);
+                                break;
+                        }
                     }
                 }
             }
