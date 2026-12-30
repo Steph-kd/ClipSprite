@@ -26,14 +26,17 @@ public sealed class IntentEvidenceTests
         => Assert.Equal(expected, ClipboardChord.Classify(key, ctrl, shift, alt));
 
     [Theory]
-    [InlineData(C, false, false, false)] // a plain C is typing
-    [InlineData(X, false, false, false)]
-    [InlineData(C, true, false, true)]   // Ctrl+Alt+C is AltGr+C on some layouts: a character
-    [InlineData(Delete, false, false, false)]
-    [InlineData(Insert, false, false, false)]
-    [InlineData(0x41, true, false, false)] // Ctrl+A
-    public void EverythingElseIsNotAClipboardChord(ushort key, bool ctrl, bool shift, bool alt)
-        => Assert.Equal(ClipboardChordKind.None, ClipboardChord.Classify(key, ctrl, shift, alt));
+    [InlineData(C, false, false, false, false)] // a plain C is typing
+    [InlineData(X, false, false, false, false)]
+    [InlineData(C, true, false, true, false)]   // Ctrl+Alt+C is AltGr+C on some layouts: a character
+    [InlineData(C, true, false, false, true)]   // Ctrl+Win+C is a system/voice shortcut, not a copy
+    [InlineData(X, true, false, false, true)]   // Ctrl+Win+X is not a cut
+    [InlineData(V, true, false, false, true)]   // Ctrl+Win+V is not a paste
+    [InlineData(Delete, false, false, false, false)]
+    [InlineData(Insert, false, false, false, false)]
+    [InlineData(0x41, true, false, false, false)] // Ctrl+A
+    public void EverythingElseIsNotAClipboardChord(ushort key, bool ctrl, bool shift, bool alt, bool win)
+        => Assert.Equal(ClipboardChordKind.None, ClipboardChord.Classify(key, ctrl, shift, alt, win));
 
     // --- clicks -----------------------------------------------------------
 

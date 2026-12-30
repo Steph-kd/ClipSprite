@@ -31,11 +31,11 @@ public static class ClipboardChord
     /// <summary>
     /// The chord that <paramref name="virtualKey"/> completes under the given
     /// modifiers. Alt and Win held means it is some other shortcut, so a
-    /// Ctrl+Alt+C is not a copy.
+    /// Ctrl+Alt+C or Ctrl+Win+C is not a copy.
     /// </summary>
-    public static ClipboardChordKind Classify(ushort virtualKey, bool ctrl, bool shift, bool alt)
+    public static ClipboardChordKind Classify(ushort virtualKey, bool ctrl, bool shift, bool alt, bool win = false)
     {
-        if (alt)
+        if (alt || win)
         {
             return ClipboardChordKind.None;
         }

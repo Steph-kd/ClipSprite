@@ -53,6 +53,8 @@ public sealed class KeyboardHook : IDisposable
     private const ushort VkDelete = 0x2E;
     private const ushort VkShift = 0x10;
     private const ushort VkMenu = 0x12;
+    private const ushort VkLWin = 0x5B;
+    private const ushort VkRWin = 0x5C;
 
     private readonly InputNativeMethods.HookProcDelegate _hookProcedure; // rooted: the OS keeps only the address
     private readonly long[] _callbackMicroseconds;
@@ -408,8 +410,9 @@ public sealed class KeyboardHook : IDisposable
                         _controlDown = ctrl;
                         var shift = KeyIsDown(VkShift);
                         var alt = KeyIsDown(VkMenu);
+                        var win = KeyIsDown(VkLWin) || KeyIsDown(VkRWin);
 
-                        switch (ClipboardChord.Classify(virtualKey, ctrl, shift, alt))
+                        switch (ClipboardChord.Classify(virtualKey, ctrl, shift, alt, win))
                         {
                             case ClipboardChordKind.Copy:
                                 Interlocked.Increment(ref _realCtrlCDown);
